@@ -1,16 +1,4 @@
-// Big flat markings: variety without scribble.
-// Every graft combination should look like its own animal, but
-// variety used to come from hatch and grain, which is exactly
-// what made the figure read as crossed-out. Variety now comes
-// from a few large flat markings chosen by the part's name:
-// 1 three wide bands across the flank, or
-// 2 three large spots along the side, or
-// 3 three broad arcs like overlapping scales, or
-// 4 a plain flank with one big saddle shape.
-// One marking family per beast, drawn big, flat and quiet.
-// The same rule gives the crown a cheek patch, the root a leaf
-// cluster, and the legs one wide band each. Nothing here is
-// smaller than a jury can see at contact-sheet size.
+// Big flat markings: variety without scribble, one family per beast.
 
 function markingKind(name) {
   // Stable choice from the part name, so the same graft always

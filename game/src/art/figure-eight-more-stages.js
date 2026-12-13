@@ -1,16 +1,4 @@
-// Clean silhouette groundwork, shared by every figure on the cover.
-// Cio's correction, 13 Dec night: the figure read as scribbled over,
-// because eight detail layers were stacked on one small beast.
-// The fix is subtraction, not addition: fewer, bigger shapes.
-// This file now owns only the large flat shapes under the figures:
-// 1 one soft ground shadow, so the beast stands on the earth,
-// 2 one thick root tail, a single bold curve with a leaf tip,
-// 3 five big spine thorns, flat triangles, nothing scratched on,
-// 4 two graft seams, dashed cream lines with three round buttons,
-// 5 nothing else. Detail that does not change the silhouette is gone.
-// Every shape here is flat colour. No gradients, no hatch, no grain.
-// A judge at contact-sheet size reads silhouette first, so the
-// silhouette is the whole drawing and the colour stays quiet.
+// Clean silhouette groundwork: fewer, bigger flat shapes only.
 
 export function groundShadow(cx, cy, rx) {
   // One ellipse, one opacity. The old stack had three shadows,

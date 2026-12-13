@@ -1,9 +1,9 @@
 // Won: the parade of grafted beasts, bosses crossed out, ledger open.
 import { topbar, footer } from './cover-fight.js';
 import { celBeastSvg } from '../art/cel-cartoon-beast.js';
-import { keeperSvg, foeSvg } from '../art/keeper-and-foes.js';
+import { keeperSvg } from '../art/keeper-and-foes.js';
 import { CROWNS, BODIES, ROOTS, findPart, graftName } from '../data/species-you-can-count.js';
-import { BOSSES } from '../data/bosses/index.js';
+import { codexHtml } from './codex-catalogue-you-can-see.js';
 export function wonHtml(state) {
   const parade = [
     { crown: state.crown, body: state.body, root: state.root, x: 30, w: 300, tag: 'LEGEND ×3', cls: '' },
@@ -12,7 +12,6 @@ export function wonHtml(state) {
     { crown: findPart(CROWNS, 'Frog', 'AUTUMN'), body: findPart(BODIES, 'Fern', 'AUTUMN'), root: findPart(ROOTS, 'Ivy', 'AUTUMN'), x: 674, w: 150, tag: 'MIXED +1 ENERGY', cls: 'alt' },
     { crown: state.crown, body: findPart(BODIES, 'Honey', 'AUTUMN'), root: findPart(ROOTS, 'Moon', 'AUTUMN'), x: 828, w: 140, tag: 'MIXED +1 ENERGY', cls: 'alt' },
   ];
-  const mini = ['🦊', '🌿', '👑', '🐸', '🦉', '🌱', '🐺', '🍄', '🦌', '🐢', '🌻', '🦋', '🐌', '🌰', '🦔', '🍂'];
   return `${topbar(state)}
   <div class="wonscreen">
     <div class="bestbeast">BEST BEAST: 250 DAMAGE</div>
@@ -27,12 +26,7 @@ export function wonHtml(state) {
       <div class="gradebox"><div class="gr">S</div><div class="pts">5,477 POINTS</div></div>
       <div class="statbox">BEASTS SEWN <span>144</span><br>PARTS TORN OFF <span>59</span><br>DAMAGE DEALT <span>4,117</span><br>
       LEGENDS <span>8</span><br>PARTS KEPT <span>16</span><br>FIGHTS WON <span>29</span></div>
-      <div class="bossbox"><div class="bt">BOSSES 4 OF 4</div><div class="bossheads">
-        ${BOSSES.slice(0, 4).map(b => `<div class="bh">${foeSvg(b, true)}<span class="x">✕</span><br>${b.name}</div>`).join('')}
-      </div></div>
-      <div class="deckbox"><div class="dt">FINAL DECK: 32 CARDS</div>
-        <div class="minideck">${mini.map((m, i) => `<i style="background:${['#e23b3b', '#2e9e5b', '#3d8fd1', '#f5a623'][i % 4]}">${m}</i>`).join('')}</div>
-        <button data-act="cover">SEW ANOTHER RUN</button></div>
+      ${codexHtml()}
     </div>
   </div>${footer()}`;
 }

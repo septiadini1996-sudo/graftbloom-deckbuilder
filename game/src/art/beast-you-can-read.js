@@ -1,23 +1,5 @@
-// The grafted beast, drawn clean: big silhouette, flat colour.
-// Cio's verdict on the old figure, 13 Dec night: it looked
-// scribbled over. Eight polish rounds had stacked hatch, grain,
-// rim light, dew, pollen and shadow arcs on one small animal,
-// until the silhouette drowned under its own decoration.
-// This rewrite follows the reference class instead: one large
-// figure, flat shapes, a thick dark edge, almost no small marks.
-// The drawing order is the whole method, back to front:
-// 1 one ground shadow, so the beast stands on the earth,
-// 2 the root tail, one thick vine curl with a leaf tip,
-// 3 far legs in flat dark, behind the body mass,
-// 4 five big spine thorns along the back,
-// 5 the body, one long flat mass filling the frame,
-// 6 one light back patch, one cream belly, two flat side masses,
-// 7 near legs as thick columns ending in cream claws,
-// 8 the head, one big flat shape with ear and cheek ruff,
-// 9 five face things: eye, brow, muzzle, nose, jaw with fangs,
-// 10 crown flowers on top, graft seams and buttons over all.
-// No gradients. No hatch. No grain. Flat colour is the finish,
-// and the silhouette is bigger inside its box than it ever was.
+// The grafted beast, drawn clean: big silhouette, flat colour,
+// thick dark edge, almost no small marks. Silhouette first.
 
 import {
   groundShadow, rootTail, spineThorns, graftSeam,

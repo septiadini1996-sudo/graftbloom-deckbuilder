@@ -41,7 +41,7 @@ addEventListener('keydown', (e) => {
   const key = e.key.toLowerCase();
   if (key === 'm') state.screen = 'map';
   else if (key === 'd') state.screen = 'draft';
-  else if (key === 'b') state.screen = 'won';
+  else if (key === 'b' || key === 'c') state.screen = 'won';
   else if (key === 'h') state.screen = 'menu';
   else if (key === 'e' && state.screen === 'cover') state.toast = endTurn(state);
   else return;
