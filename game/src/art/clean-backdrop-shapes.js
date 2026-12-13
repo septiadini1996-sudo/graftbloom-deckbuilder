@@ -117,10 +117,24 @@ export function distantBirds() {
     + ` height="100%" preserveAspectRatio="none">${birds}</svg></div>`;
 }
 
+export function gardenFence() {
+  // A low garden fence along the hill foot: plain posts and one
+  // rail, flat brown shapes the figures stand in front of.
+  const posts = [60, 180, 300, 420, 540, 660, 780, 900].map(x =>
+    `<rect x="${x}" y="150" width="10" height="36" rx="3"`
+    + ` fill="#8a5a33"/>`).join('');
+  const rail = `<rect x="40" y="162" width="944" height="8" rx="4"`
+    + ` fill="#a06a3a"/>`;
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">${rail}${posts}`
+    + `</svg></div>`;
+}
+
 export function cleanBackdrop() {
   // The whole backdrop assembled: sun, birds, clouds, hills, trees.
   return flatSun()
     + distantBirds()
+    + gardenFence()
     + softCloud(150, 84, 118)
     + softCloud(560, 70, 92)
     + hillLayers()
