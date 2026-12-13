@@ -102,3 +102,20 @@
 .preview .celbeast {
   height: 96px;
 }
+
+/* Part threads ride over the keeper and the beast edge,
+   under the plan bar, so each dashed route can be traced
+   from its card to the part it sews on. */
+.partthreads {
+  left: 0;
+  top: 0;
+  z-index: 10;
+}
+
+
+/* The part stack lifts clear of the plan bar, so the
+   root card is never clipped by the banner below it. */
+.partstack {
+  top: 96px;
+  gap: 6px;
+}

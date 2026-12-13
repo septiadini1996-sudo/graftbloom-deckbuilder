@@ -2,6 +2,7 @@
 // PLAN arithmetic under the fight, hand of part cards at the bottom.
 import { partIcon } from '../art/beast-you-can-read.js';
 import { celBeastSvg } from '../art/cel-cartoon-beast.js';
+import { partThreadsSvg } from '../art/part-threads-to-their-parts.js';
 import { keeperSvg, foeSvg, crownFlySvg, backdropHtml } from '../art/keeper-and-foes.js';
 import { planLine, seasonOfRoom } from '../plan/graft-math-you-can-check.js';
 import { FOOTER } from '../data/catalogue-counts.js';
@@ -43,11 +44,7 @@ export function coverHtml(state) {
     ${partMini(state.body, 'body', '1 · BODY', '#2e9e5b')}
     ${partMini(state.root, 'root', '1 · ROOT', '#3d8fd1')}
   </div>
-  <svg class="thread" style="left:88px;top:130px" width="240" height="230" viewBox="0 0 240 230">
-    <path d="M4 20 C90 30 150 70 226 96" fill="none" stroke="#e23b3b" stroke-width="3" stroke-dasharray="7 6"/>
-    <path d="M4 112 C90 116 150 118 220 122" fill="none" stroke="#2e9e5b" stroke-width="3" stroke-dasharray="7 6"/>
-    <path d="M4 204 C80 190 150 160 214 140" fill="none" stroke="#3d8fd1" stroke-width="3" stroke-dasharray="7 6"/>
-  </svg>
+  ${partThreadsSvg()}
   <div class="beastname"><div class="nm">${state.crown.name.toUpperCase()}<b>${state.body.name.toUpperCase()}</b><i>${state.root.name.toUpperCase()}</i></div>
   <span class="legendtag">LEGEND ×3</span></div>
   <div class="beastwrap">${celBeastSvg(state.crown, state.body, state.root)}</div>
