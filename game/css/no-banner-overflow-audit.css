@@ -1,0 +1,26 @@
+/* Overflow audit fixes, measured from the DOM on all four frames:
+   intent THEN chip spilled 7px past its box, deck/discard piles
+   spilled 8px past the energy column, card names clipped by their
+   line-height, the won stat ledger spilled 14px past its panel,
+   the deck button spilled 4px, and the longest parade name was
+   wider than its label. Every banner, chip and panel now holds
+   its text inside its own border. */
+.intent .ibox{width:122px;padding:4px 5px}
+.intent .ibox .next{padding:0 3px}
+.piles{gap:3px}
+.pile{padding:2px 4px;font-size:12px}
+.card .cname{line-height:1.24}
+.offer .card .cname{line-height:1.24}
+.endturn button small{line-height:1.36}
+.bosspanel .bn{line-height:1.24}
+.draftside .leave{height:42px;line-height:1.2}
+.wontitle .w1{line-height:1.36}
+.parader .pn{font-size:14.5px;white-space:nowrap}
+.gradebox .gr{line-height:1.36}
+.statbox{font-size:15.5px;line-height:1.42;padding:10px 16px}
+.minideck{margin:5px 0}
+.minideck i{height:28px}
+.deckbox button{height:38px}
+.planbar{font-size:15px}
+.footer{font-size:11.5px}
+.stakes{font-size:14px}
