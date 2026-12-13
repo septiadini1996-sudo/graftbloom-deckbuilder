@@ -17,6 +17,8 @@
 // keeper and the foes were already flat cartoon, so the hero
 // beast now speaks the same visual language as its frame.
 
+import { beastGrounding } from './cel-polish-grounding.js';
+
 const INK = '#2b1d3a';
 const CREAM = '#fff3d6';
 const BRASS = '#ffd166';
@@ -46,48 +48,89 @@ function rootTail(root) {
 }
 
 function spineLeaves(root) {
-  const spikes = [196, 258, 320].map((x) => {
-    const tip = x + 16;
-    const path = `M${x} 106 L${tip} 24 L${x + 48} 102Z`;
-    return `<path d="${path}" fill="${root.dark}" ${edge(7)}/>`;
+  // Curved leaf spikes, not triangles: each one bends back
+  // over the spine so the silhouette reads grown, not cut.
+  const spikes = [188, 252, 316].map((x) => {
+    const path = `M${x} 108 Q${x + 6} 44 ${x + 34} 22`
+      + ` Q${x + 40} 66 ${x + 52} 104Z`;
+    const vein = `M${x + 22} 100 Q${x + 24} 62 ${x + 33} 34`;
+    return `<path d="${path}" fill="${root.dark}" ${edge(7)}/>`
+      + `<path d="${vein}" fill="none" stroke="${root.light}"`
+      + ' stroke-width="5" stroke-linecap="round"/>';
   }).join('');
   return spikes;
 }
 
 function farLeg(x, body) {
-  return `<path d="M${x} 222 L${x + 42} 222 L${x + 40} 314`
-    + ` L${x + 2} 314Z" fill="${body.dark}" ${edge(7)}/>`;
+  // Far legs taper toward the paw and sit darker, so the
+  // four legs read as two pairs instead of four columns.
+  return `<path d="M${x} 220 Q${x + 22} 212 ${x + 42} 220`
+    + ` L${x + 38} 300 Q${x + 38} 314 ${x + 24} 314`
+    + ` L${x + 8} 314 Q${x} 300 ${x} 220Z"`
+    + ` fill="${body.dark}" ${edge(7)}/>`;
 }
 
 function nearLeg(x, body) {
-  const column = `<path d="M${x} 226 L${x + 48} 226 L${x + 46} 314`
-    + ` L${x + 2} 314Z" fill="${body.color}" ${edge(8)}/>`;
-  const shade = `<path d="M${x + 32} 228 L${x + 48} 226 L${x + 46} 314`
-    + ` L${x + 32} 314Z" fill="${body.dark}" opacity=".45"/>`;
-  const paw = `<ellipse cx="${x + 24}" cy="312" rx="31" ry="13"`
+  // A round haunch over a tapered shin: the thigh is one
+  // big flat shape, the cel shade is one big shape on its
+  // back edge, and the paw is wide enough to plant on.
+  const haunch = `<path d="M${x - 6} 196 Q${x + 24} 178 ${x + 52} 198`
+    + ` Q${x + 58} 238 ${x + 46} 262 L${x + 44} 306`
+    + ` Q${x + 44} 316 ${x + 32} 316 L${x + 10} 316`
+    + ` Q${x} 316 ${x} 304 L${x + 2} 250`
+    + ` Q${x - 10} 222 ${x - 6} 196Z"`
+    + ` fill="${body.color}" ${edge(8)}/>`;
+  const shade = `<path d="M${x + 36} 196 Q${x + 56} 220 ${x + 46} 262`
+    + ` L${x + 44} 306 Q${x + 44} 316 ${x + 34} 316`
+    + ` L${x + 30} 250 Q${x + 28} 220 ${x + 36} 196Z"`
+    + ` fill="${body.dark}" opacity=".45"/>`;
+  const paw = `<ellipse cx="${x + 24}" cy="313" rx="34" ry="14"`
     + ` fill="${CREAM}" ${edge(6)}/>`;
-  const toes = `<path d="M${x + 12} 304 L${x + 12} 316"`
+  const toes = `<path d="M${x + 10} 305 L${x + 10} 318"`
     + ` stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`
-    + `<path d="M${x + 34} 304 L${x + 34} 316"`
+    + `<path d="M${x + 36} 305 L${x + 36} 318"`
     + ` stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-  return column + shade + paw + toes;
+  return haunch + shade + paw + toes;
 }
 
 function beastBody(body) {
-  const mass = 'M150 172 Q144 102 224 86 Q298 70 356 84'
-    + ' Q410 96 406 160 Q402 226 330 242'
-    + ' L216 244 Q152 240 150 172Z';
+  // One barrel mass with a dipped back, a round haunch at
+  // the rear and a chest that pushes into the neck seam,
+  // so the body stops reading as a green box on columns.
+  const mass = 'M154 168 Q146 104 214 88 Q272 74 330 82'
+    + ' Q396 90 408 142 Q416 196 380 226'
+    + ' Q344 250 272 250 Q196 250 168 222'
+    + ' Q150 202 154 168Z';
   const silhouette = `<path d="${mass}" fill="${body.color}" ${edge(8)}/>`;
-  const light = '<path d="M172 132 Q218 94 308 92'
-    + ' Q268 134 214 150 Q180 154 172 132Z"'
+  const light = '<path d="M176 128 Q226 92 314 92'
+    + ' Q272 132 218 148 Q184 152 176 128Z"'
     + ` fill="${body.light}"/>`;
-  const shade = '<path d="M156 198 Q254 236 404 188'
-    + ' Q400 228 330 242 L216 244 Q166 238 156 198Z"'
+  const shade = '<path d="M160 196 Q262 238 404 184'
+    + ' Q398 230 330 246 Q240 256 188 232'
+    + ' Q164 220 160 196Z"'
     + ` fill="${body.dark}" opacity=".5"/>`;
-  const belly = '<path d="M222 224 Q284 210 348 224'
-    + ' Q336 246 284 248 Q234 246 222 224Z"'
+  const belly = '<path d="M224 226 Q286 212 350 226'
+    + ' Q338 248 286 250 Q236 248 224 226Z"'
     + ` fill="${CREAM}"/>`;
-  return silhouette + light + shade + belly;
+  const haunchLine = '<path d="M196 118 Q172 168 192 222" fill="none"'
+    + ` stroke="${body.dark}" stroke-width="6" stroke-linecap="round"`
+    + ' opacity=".55"/>';
+  return silhouette + light + shade + belly + haunchLine;
+}
+
+function neckWedge(crown) {
+  // The crown part owns the neck: one flat wedge from the
+  // chest up into the skull, sewn at the graft seam, so
+  // the head grows out of the body instead of floating.
+  const wedge = '<path d="M356 108 Q392 84 428 96'
+    + ' L420 196 Q384 220 356 204'
+    + ' Q342 156 356 108Z"'
+    + ` fill="${crown.color}" ${edge(7)}/>`;
+  const shade = '<path d="M392 200 Q414 196 420 196'
+    + ' L428 96 Q404 88 392 92'
+    + ' Q398 150 392 200Z"'
+    + ` fill="${crown.dark}" opacity=".35"/>`;
+  return wedge + shade;
 }
 
 function earByFamily(kind, crown, far) {
@@ -160,10 +203,11 @@ function beastHead(crown) {
     + '<circle cx="457" cy="103" r="4" fill="#ffffff"/>';
   const brow = '<path d="M422 80 Q448 68 472 82" fill="none"'
     + ` stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`;
+  const cheek = '<circle cx="424" cy="146" r="13" fill="#ffb3c8"/>';
   const blooms = flatBloom(402, 48, 17, '#ff8fb3')
     + flatBloom(442, 34, 19, '#ffd166')
     + flatBloom(478, 48, 15, '#c39bff');
-  return farEar + nearEar + head + shade + ruff + muzzle
+  return farEar + nearEar + head + shade + ruff + cheek + muzzle
     + nose + grin + fang + eye + brow + blooms;
 }
 
@@ -199,6 +243,7 @@ export function celBeastSvg(crown, body, root, w = 472, h = 320, plate = '') {
   return `<svg class="celbeast" viewBox="0 0 520 ${viewH}"`
     + ` width="${w}" height="${h}" role="img" aria-label="${label}">`
     + ovalShadow(262, 316, 198)
+    + beastGrounding()
     + rootTail(root)
     + spineLeaves(root)
     + farLeg(178, body)
@@ -206,6 +251,7 @@ export function celBeastSvg(crown, body, root, w = 472, h = 320, plate = '') {
     + beastBody(body)
     + nearLeg(216, body)
     + nearLeg(348, body)
+    + neckWedge(crown)
     + beastHead(crown)
     + graftSeams()
     + (plate ? nameplate(plate) : '')

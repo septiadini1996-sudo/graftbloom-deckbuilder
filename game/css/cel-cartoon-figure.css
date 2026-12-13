@@ -56,3 +56,49 @@
 .celnameplate text {
   font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 }
+
+/* Polish pass, measured against the cover frame: the big
+   name and its LEGEND tag sat on the ears and spine leaves,
+   and the paws sat under the HP chips. The name is now one
+   cream nameplate pill above the silhouette with the tag
+   beside it, and the beast is a touch smaller and lower so
+   ears, blooms and paws all clear the banners around it. */
+.beastwrap {
+  left: 168px;
+  top: 112px;
+  width: 440px;
+}
+.beastname {
+  left: 196px;
+  top: 72px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff8e6;
+  border: 3px solid #2b1d3a;
+  border-radius: 999px;
+  padding: 2px 16px 4px;
+  box-shadow: 0 3px 0 rgba(43, 29, 58, .35);
+}
+.beastname .nm {
+  font-size: 32px;
+  letter-spacing: .5px;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  white-space: nowrap;
+}
+.beastname .legendtag {
+  font-size: 13px;
+  padding: 1px 9px;
+  white-space: nowrap;
+}
+/* Draft previews: the LEGEND tag gets its own line with
+   air under it, and the preview beast is shorter, so the
+   tag never sits on the spine leaves or the ears. */
+.preview .legendtag {
+  display: inline-block;
+  margin-bottom: 5px;
+}
+.preview .celbeast {
+  height: 96px;
+}

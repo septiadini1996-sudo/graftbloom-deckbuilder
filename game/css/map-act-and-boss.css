@@ -20,3 +20,16 @@
 .mapchoices button{flex:1;height:38px;border-radius:10px;color:#fff;font-weight:900;font-size:16.5px;box-shadow:0 3px 0 rgba(43,29,58,.45)}
 .maplegend{position:absolute;left:26px;right:24px;bottom:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;color:#2b1d3a}
 .maplegend i{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:-3px;margin-right:5px;border:2px dashed #fff}
+
+/* Road polish: visited rooms dim with a tick, the three
+   choice rooms wear a dark ring and a numbered badge in
+   the same colour as their choice button and branch. */
+.node.visited{opacity:.72;filter:saturate(.55)}
+.node.choice{outline:4px solid #2b1d3a;outline-offset:2px}
+.node .cbadge{right:-7px;bottom:-7px;width:20px;height:20px;
+  border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:#fff;border:2px solid #fff;
+  font-size:12px;padding:0}
+.node.choice1 .cbadge{background:#e23b3b}
+.node.choice2 .cbadge{background:#3d8fd1}
+.node.choice3 .cbadge{background:#f5a623}
