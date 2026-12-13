@@ -10,15 +10,15 @@ const THREADS = [
   {
     part: 'crown head',
     color: '#e23b3b',
-    route: 'M106 145 C230 122 390 130 492 190',
-    start: [106, 145],
+    route: 'M90 145 C230 122 390 130 492 190',
+    start: [90, 145],
     end: [492, 190],
   },
   {
     part: 'body',
     color: '#2e9e5b',
-    route: 'M106 243 C150 214 250 224 340 255',
-    start: [106, 243],
+    route: 'M90 243 C150 214 250 224 340 255',
+    start: [90, 243],
     end: [340, 255],
   },
   {

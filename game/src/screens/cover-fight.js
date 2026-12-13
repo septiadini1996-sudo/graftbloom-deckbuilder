@@ -3,6 +3,7 @@
 import { partIcon } from '../art/beast-you-can-read.js';
 import { celBeastSvg } from '../art/cel-cartoon-beast.js';
 import { partThreadsSvg } from '../art/part-threads-to-their-parts.js';
+import { seasonBloomHtml } from '../art/season-bloom-you-can-see.js';
 import { keeperSvg, foeSvg, crownFlySvg, backdropHtml } from '../art/keeper-and-foes.js';
 import { planLine, seasonOfRoom } from '../plan/graft-math-you-can-check.js';
 import { FOOTER } from '../data/catalogue-counts.js';
@@ -61,6 +62,7 @@ export function coverHtml(state) {
   <div class="burst" style="right:34px;top:296px;transform:scale(.7)">-27</div>
   <div class="tornline"><div class="big">3 CROWNS TORN OFF!</div><span class="sub">${plan.biteStopped} BITE NEVER LANDS</span></div>
   <div class="hpplate"><span class="hp">${state.hp}/${state.maxHp}</span><span class="guard">GUARD ${state.guard}</span><span class="thorns">THORNS ${state.thorns}</span></div>
+  ${seasonBloomHtml(state, plan)}
   <div class="planbar"><span class="plan">PLAN</span><span>${plan.text}</span></div>
   <div class="hand">
     <div class="energy"><div class="orb">${state.energy}/${state.maxEnergy}</div><div class="elab">ENERGY</div>

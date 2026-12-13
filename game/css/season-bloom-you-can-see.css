@@ -1,0 +1,82 @@
+/* Season signpost on the cover: the planted part grows seed,
+   sprout, bloom down three rooms, flat shapes and big labels.
+   It stands in the empty sky beside the part cards, clear of
+   the nameplate, the keeper and the beast tail. The part
+   threads pass behind it and emerge toward head and body. */
+.seasonbed {
+  position: absolute;
+  left: 90px;
+  top: 120px;
+  width: 110px;
+  z-index: 11;
+  box-sizing: border-box;
+  background: #fff8e6;
+  border: 3px solid #2b1d3a;
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(43, 29, 58, .35);
+  padding: 4px 5px 5px;
+  pointer-events: none;
+}
+.sb-title {
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: .1px;
+  color: #5b2d8e;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sb-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.sb-icon {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+}
+.sb-text {
+  min-width: 0;
+}
+.sb-room {
+  display: inline-block;
+  border: 2px solid #2b1d3a;
+  border-radius: 999px;
+  padding: 0 3px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: #2b1d3a;
+  white-space: nowrap;
+}
+.sb-note {
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #2b1d3a;
+  white-space: nowrap;
+}
+.sb-gift {
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #8a5a00;
+  white-space: nowrap;
+}
+.sb-down {
+  margin: -2px 0 -2px 9px;
+  font-size: 9px;
+  line-height: 1.25;
+  color: #2b1d3a;
+}
+.sb-hot {
+  background: #ffe3c2;
+  border: 2px dashed #ff7a45;
+  border-radius: 10px;
+  padding: 1px 2px;
+  margin: 0 -2px;
+}
+.sb-hot .sb-room {
+  font-size: 9.5px;
+}
