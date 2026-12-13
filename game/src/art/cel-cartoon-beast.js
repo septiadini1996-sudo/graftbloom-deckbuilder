@@ -1,21 +1,7 @@
-// Flat vector cartoon beast with light cel shading.
-// Cio's recipe, 13 Dec 21:42 WIB, applied as the figure law:
-// 1 silhouette first, one big iconic animal shape that reads
-//   with no detail at all, head and tail doing the talking;
-// 2 saturated flat colour, a disciplined palette taken from
-//   the three grafted parts and nothing else;
-// 3 one dark contour, the same weight on every outer edge;
-// 4 cel shading in two levels only, one big shade shape and
-//   one big light shape, never a soft gradient;
-// 5 theme detail kept selective, graft seams and brass
-//   buttons only where the sewing story is told;
-// 6 a simple readable face, one big eye, one brow line,
-//   one grin with fangs;
-// 7 an oval ground shadow under the feet and a nameplate
-//   under the figure wherever the frame has room for it.
-// The painted anatomy sprite is retired by this module: the
-// keeper and the foes were already flat cartoon, so the hero
-// beast now speaks the same visual language as its frame.
+// Flat vector cartoon beast, light cel shading: silhouette first,
+// saturated flat colour from the three parts, one dark contour,
+// two shade levels, selective graft seams, simple readable face,
+// oval ground shadow and a nameplate where the frame has room.
 
 import { beastGrounding } from './cel-polish-grounding.js';
 

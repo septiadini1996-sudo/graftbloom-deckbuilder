@@ -1,10 +1,5 @@
 /* Overflow audit fixes, measured from the DOM on all four frames:
-   intent THEN chip spilled 7px past its box, deck/discard piles
-   spilled 8px past the energy column, card names clipped by their
-   line-height, the won stat ledger spilled 14px past its panel,
-   the deck button spilled 4px, and the longest parade name was
-   wider than its label. Every banner, chip and panel now holds
-   its text inside its own border. */
+   every banner, chip and panel holds its text inside its border. */
 .intent .ibox{width:122px;padding:4px 5px}
 .intent .ibox .next{padding:0 3px}
 .piles{gap:3px}
@@ -24,9 +19,3 @@
 .planbar{font-size:15px}
 .footer{font-size:11.5px}
 .stakes{font-size:14px}
-/* Figure-deepening pass re-audit, measured from the DOM again on all
-   four frames after the beast moved right and the keeper rose above
-   the tail: cover, map, draft and won all clean, no banner, chip or
-   panel text outside its border and nothing outside the stage. The
-   keeper shears sit on their cream halo clear of the part stack, so
-   no banner had to shrink to make room for the figure. */
