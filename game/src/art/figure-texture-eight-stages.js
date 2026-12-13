@@ -1,127 +1,83 @@
-// Figure texture, eight additive stages over every actor:
-// 1 cross-hatched grain across the beast shard plates, bark not plastic,
-// 2 leaf veins and dew beads sitting on those plates,
-// 3 cracked earth and kicked stones under the clawed feet,
-// 4 saliva strands and tooth shine inside the snarling jaw,
-// 5 petal veins on the crown flowers and shadow inside the ear,
-// 6 bark rings and leaf veins along the root tail curl,
-// 7 keeper apron tools, hat-band stitching and a seed-pouch knot,
-// 8 foe scar stitching, nose shine and toe lines on the paws.
-// Figures only: no score, RNG, HUD layout, palette or scene is touched.
-function plateGrain(body) {
-  const rows = [
-    'M138 132 l34 -10 M146 146 l36 -12 M190 124 l38 -10 M198 140 l40 -12',
-    'M246 122 l38 -10 M254 138 l40 -12 M294 132 l32 -8 M300 148 l30 -10',
-    'M158 186 l34 -10 M166 200 l34 -12 M216 178 l38 -10 M224 194 l38 -12',
-    'M268 182 l34 -10 M274 196 l32 -12',
+// Clean silhouette accents: ears, ruff, flowers, one leaf.
+// Texture is deleted. Cross-hatch, bark grain, dew and veins were
+// the scribble Cio named, so none of them survive this rewrite.
+// What remains are the few big accents a silhouette actually needs:
+// 1 one big ear per family, flat, with one flat inner shape,
+// 2 a cheek ruff of three large triangles where head meets body,
+// 3 crown flowers, three flat blooms, petals as plain ellipses,
+// 4 one leaf shape for tails and card icons, no vein line on it.
+// If an accent cannot be seen at 300px wide, it does not belong.
+
+export function earShape(kind, part, flip) {
+  // Ears carry the family: point, round, long, horn or antler.
+  // Each is one silhouette plus at most one inner flat shape.
+  const s = flip ? -1 : 1;
+  if (kind === 'round') {
+    return `<circle cx="0" cy="0" r="19" fill="${part.color}"/>`
+      + `<circle cx="0" cy="3" r="10" fill="#f4a7b9"/>`;
+  }
+  if (kind === 'long') {
+    return `<path d="M-10 10 Q ${-16 * s} -46 ${6 * s} -62`
+      + ` Q ${22 * s} -32 12 12Z" fill="${part.color}"/>`
+      + `<path d="M-2 2 Q ${-6 * s} -32 ${6 * s} -46`
+      + ` Q ${14 * s} -24 7 4Z" fill="#f4a7b9"/>`;
+  }
+  if (kind === 'horn') {
+    return `<path d="M-14 10 Q -34 -26 -8 -48 Q 4 -20 12 8Z"`
+      + ` fill="#f3e2bd"/>`;
+  }
+  if (kind === 'antler') {
+    return `<path d="M0 10 Q -8 -38 -30 -56 M-9 -30 Q -30 -36 -42 -52`
+      + ` M-4 -44 Q 6 -62 -4 -78" fill="none" stroke="#8a5a33"`
+      + ` stroke-width="8" stroke-linecap="round"/>`;
+  }
+  return `<path d="M-19 14 L ${-26 * s} -50 L ${12 * s} -68`
+    + ` L ${24 * s} -18 L 17 16Z" fill="${part.color}"/>`
+    + `<path d="M-8 6 L ${-13 * s} -36 L ${9 * s} -52`
+    + ` L ${14 * s} -13 L 8 8Z" fill="#8e2f35"/>`;
+}
+
+export function cheekRuff(part) {
+  // Three large triangles down the back of the jaw. The ruff is
+  // part of the silhouette, so it is drawn big and left flat.
+  const spikes = [
+    'M330 96 L292 116 L326 132Z',
+    'M326 136 L288 154 L324 170Z',
+    'M330 174 L296 196 L334 204Z',
   ];
-  const dark = rows.map(d => `<path d="${d}" fill="none" stroke="${body.dark}"`
-    + ` stroke-width="2.4" stroke-linecap="round" opacity=".38"/>`).join('');
-  const cross = `<path d="M150 120 l18 26 M206 112 l18 28 M262 112 l18 28`
-    + ` M306 120 l14 24 M186 172 l16 26 M244 168 l16 26 M292 174 l14 22"`
-    + ` fill="none" stroke="${body.light}" stroke-width="2.2"`
-    + ` stroke-linecap="round" opacity=".45"/>`;
-  return dark + cross;
+  return spikes.map(d =>
+    `<path d="${d}" fill="${part.dark}"/>`).join('');
 }
-function plateVeins(body) {
-  const veins = [[168, 128], [222, 120], [276, 124], [196, 182], [252, 180]]
-    .map(([x, y]) => `<path d="M${x - 16} ${y + 8} Q ${x} ${y - 6} ${x + 18} ${y + 4}"`
-      + ` fill="none" stroke="${body.light}" stroke-width="2.6"`
-      + ` stroke-linecap="round" opacity=".65"/>`
-      + `<path d="M${x} ${y} l-6 -9 M${x + 4} ${y + 1} l4 -10"`
-      + ` stroke="${body.light}" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>`)
-    .join('');
-  const dew = [[182, 140], [238, 132], [292, 140], [212, 194], [266, 192]]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#bfe6ff" opacity=".9"/>`
-      + `<circle cx="${x - 1}" cy="${y - 1.2}" r="1.2" fill="#ffffff"/>`).join('');
-  return veins + dew;
+
+export function flatFlower(x, y, r, petal) {
+  // One bloom: five plain petal ellipses and a gold centre.
+  // No vein, no highlight dot, no sparkle. Flat is the finish.
+  const petals = [0, 72, 144, 216, 288].map(a => {
+    const rad = (a * Math.PI) / 180;
+    const px = (x + Math.cos(rad) * r).toFixed(1);
+    const py = (y + Math.sin(rad) * r).toFixed(1);
+    return `<ellipse cx="${px}" cy="${py}" rx="${r}"`
+      + ` ry="${(r * 0.62).toFixed(1)}" fill="${petal}"`
+      + ` transform="rotate(${a} ${px} ${py})"/>`;
+  }).join('');
+  const core = `<circle cx="${x}" cy="${y}" r="${(r * 0.55).toFixed(1)}"`
+    + ` fill="#ffd166"/>`;
+  return `<g>${petals}${core}</g>`;
 }
-function crackedEarth() {
-  const cracks = `<path d="M104 288 l22 -5 l14 7 M140 290 l18 -8 l16 5`
-    + ` M262 288 l22 -6 l15 7 M300 290 l18 -8 l17 5"`
-    + ` fill="none" stroke="#274b3a" stroke-width="2.6"`
-    + ` stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
-  const stones = [[118, 284, 5], [168, 292, 4], [282, 284, 5], [330, 292, 4]]
-    .map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r + 2}" ry="${r * .62}"`
-      + ` fill="#8a9a8e" opacity=".8"/>`
-      + `<ellipse cx="${x - 1.5}" cy="${y - 1.4}" rx="${r * .55}" ry="${r * .3}"`
-      + ` fill="#c9d6c4" opacity=".85"/>`).join('');
-  const dust = [[96, 276], [344, 276]].map(([x, y]) =>
-    `<circle cx="${x}" cy="${y}" r="5" fill="#e8dcc0" opacity=".5"/>`
-    + `<circle cx="${x + 9}" cy="${y - 5}" r="3.6" fill="#e8dcc0" opacity=".42"/>`).join('');
-  return cracks + stones + dust;
+
+export function crownFlowers() {
+  // The crown of blooms the beast tears off its foes, worn big
+  // on its own head so the mechanic is visible before the banner.
+  return flatFlower(348, 40, 10, '#c22e4a')
+    + flatFlower(380, 28, 11, '#e8b13c')
+    + flatFlower(410, 42, 9, '#7a3b8f');
 }
-function jawDetail(crown) {
-  const saliva = `<path d="M392 168 q2 12 -3 20 M410 166 q3 10 -1 17"`
-    + ` fill="none" stroke="#cfeeff" stroke-width="2.6"`
-    + ` stroke-linecap="round" opacity=".85"/>`
-    + `<circle cx="388" cy="191" r="2.6" fill="#cfeeff" opacity=".9"/>`
-    + `<circle cx="408" cy="186" r="2.2" fill="#cfeeff" opacity=".9"/>`;
-  const teeth = `<path d="M380 158 l4 10 M398 157 l4 10 M416 158 l3 8"`
-    + ` stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`;
-  const lip = `<path d="M366 152 q26 -8 52 2" fill="none" stroke="${crown.dark}"`
-    + ` stroke-width="4" stroke-linecap="round" opacity=".6"/>`;
-  return saliva + teeth + lip;
-}
-function crownDetail(crown) {
-  const petals = [[356, 52], [384, 42], [410, 54]].map(([x, y]) =>
-    `<path d="M${x} ${y} l-8 -9 M${x} ${y} l0 -12 M${x} ${y} l8 -9"`
-    + ` stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>`)
-    .join('');
-  const earShade = `<path d="M344 78 L338 34 L362 58 L360 86Z"`
-    + ` fill="${crown.dark}" opacity=".38"/>`
-    + `<path d="M342 70 L340 42" stroke="${crown.light}" stroke-width="3"`
-    + ` stroke-linecap="round" opacity=".8"/>`;
-  const cheekFur = `<path d="M336 132 l-18 8 l16 6 l-14 10 l20 2"`
-    + ` fill="none" stroke="${crown.dark}" stroke-width="3.4"`
-    + ` stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
-  return petals + earShade + cheekFur;
-}
-function rootBark(root) {
-  const bark = `<path d="M52 178 q16 8 30 2 M38 138 q14 10 30 6`
-    + ` M46 96 q16 4 28 -6 M78 62 q14 -2 24 -14"`
-    + ` fill="none" stroke="${root.dark}" stroke-width="3.2"`
-    + ` stroke-linecap="round" opacity=".55"/>`;
-  const veins = [[66, 196], [44, 118], [96, 52]].map(([x, y]) =>
-    `<path d="M${x} ${y} q10 -8 22 -6 M${x + 6} ${y - 3} l3 -8"`
-    + ` fill="none" stroke="${root.light}" stroke-width="2.2"`
-    + ` stroke-linecap="round" opacity=".75"/>`).join('');
-  const thornShade = `<path d="M30 148 l-8 -2 M40 92 l-8 -6 M80 44 l-4 -9"`
-    + ` stroke="#223d1c" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
-  return bark + veins + thornShade;
-}
-export function beastTexture(crown, body, root) {
-  return `<g pointer-events="none">${crackedEarth()}${plateGrain(body)}`
-    + `${plateVeins(body)}${rootBark(root)}${crownDetail(crown)}`
-    + `${jawDetail(crown)}</g>`;
-}
-export function keeperTexture() {
-  const tools = `<path d="M50 112 l-3 12 M58 112 l0 13 M66 112 l3 12"`
-    + ` stroke="#7a4a21" stroke-width="2.6" stroke-linecap="round"/>`
-    + `<circle cx="47" cy="110" r="2.6" fill="#ffd166"/>`
-    + `<circle cx="58" cy="110" r="2.6" fill="#ff8fb3"/>`
-    + `<circle cx="69" cy="110" r="2.6" fill="#8fce6e"/>`;
-  const hatBand = `<path d="M28 36 q28 -9 56 0" fill="none" stroke="#ffd166"`
-    + ` stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>`
-    + `<circle cx="56" cy="30" r="3" fill="#ffd166"/>`;
-  const knot = `<path d="M58 104 q-8 -8 -14 -4 q8 8 14 4 M58 104 q8 -8 14 -4`
-    + ` q-8 8 -14 4" fill="#d96a7e" opacity=".9"/>`;
-  const apronGrain = `<path d="M44 92 h24 M44 118 h24" stroke="#d9a45c"`
-    + ` stroke-width="1.8" stroke-dasharray="3 4" opacity=".8"/>`;
-  return `<g pointer-events="none">${apronGrain}${tools}${knot}${hatBand}</g>`;
-}
-export function foeTexture(foe, torn) {
-  const scar = torn
-    ? `<path d="M30 58 l14 10 M34 56 l2 10 M41 60 l2 10" fill="none"`
-      + ` stroke="#fff3d6" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`
-    : `<path d="M30 58 l12 8" fill="none" stroke="${foe.light}"`
-      + ` stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`;
-  const nose = `<ellipse cx="53" cy="69" rx="3" ry="1.8" fill="#ffffff"`
-    + ` opacity=".8" transform="rotate(20 53 69)"/>`;
-  const toes = `<path d="M30 96 l0 5 M38 97 l0 5 M72 97 l0 5 M80 96 l0 5"`
-    + ` stroke="#173626" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>`;
-  const furGrain = `<path d="M30 40 q-4 14 0 28 M82 40 q4 14 0 28`
-    + ` M40 30 q-2 10 0 20 M72 30 q2 10 0 20" fill="none"`
-    + ` stroke="${foe.dark}" stroke-width="2.2" stroke-linecap="round" opacity=".42"/>`;
-  return `<g pointer-events="none">${furGrain}${scar}${nose}${toes}</g>`;
+
+export function bigLeaf(x, y, size, turn, fill) {
+  // One leaf, one shape. The vein line that used to cross it
+  // was exactly the kind of scratch this rewrite removes.
+  const d = `M0 0 Q ${size} ${-size} ${size * 2.1} 0`
+    + ` Q ${size} ${size * 0.6} 0 0Z`;
+  return `<path d="${d}" fill="${fill}"`
+    + ` transform="translate(${x} ${y}) rotate(${turn})"/>`;
 }

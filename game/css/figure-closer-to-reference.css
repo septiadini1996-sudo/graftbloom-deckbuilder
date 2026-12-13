@@ -1,90 +1,31 @@
-/* GRAFTBLOOM figure continuation, eight additive stages.
-   Goal: figures read larger, heavier and more dimensional at jury size,
-   closer to the reference class, without touching score logic, physics,
-   seeded RNG, HUD layout, palette or any scene the task did not name.
-   Every rule below only deepens figures already on stage. */
+/* Closer to the reference, by subtraction. The reference beast
+   is large, flat and clean; ours was small and scribbled over.
+   This file now only guards the clean figure's place in frame:
+   - figures may overflow their boxes visually, never the stage,
+   - the flying crown and damage bursts stay above the foes,
+   - no layer here adds a mark, a shadow or a filter to a figure.
+   The eight additive stages that used to live here are gone.
+   Fewer marks, bigger silhouette, flat colour: that was the
+   whole correction, and it is done in the drawing, not in CSS. */
 
-/* Stage 1: the cover beast stands taller in its own footprint.
-   A small scale from the feet lifts the silhouette toward the name
-   plate without moving any panel, banner or chip around it. */
-.beastwrap svg {
-  transform: scale(1.045);
-  transform-origin: 50% 100%;
-}
-
-/* Stage 2: weight under the beast.
-   A deep contact shadow plus a warm rim separates the body from the
-   pale sky, so the figure reads planted instead of pasted. */
-.beastwrap svg {
-  filter:
-    drop-shadow(0 10px 6px rgba(38, 24, 64, 0.38))
-    drop-shadow(0 0 14px rgba(255, 190, 92, 0.30))
-    saturate(1.10) contrast(1.05);
-}
-
-/* Stage 3: the keeper holds her ground beside the beast.
-   Slightly larger, same floor line, shears stay clear of the tail. */
-.keeper svg {
-  transform: scale(1.05);
-  transform-origin: 50% 100%;
-  filter:
-    drop-shadow(0 6px 4px rgba(38, 24, 64, 0.34))
-    saturate(1.08) contrast(1.04);
-}
-
-/* Stage 4: foes stop reading as stickers.
-   Each foe grows a touch from its feet and gains the same contact
-   shadow class as the beast, so the right side carries real weight. */
-.foe svg {
-  transform: scale(1.07);
-  transform-origin: 50% 100%;
-  filter:
-    drop-shadow(0 7px 5px rgba(38, 24, 64, 0.36))
-    saturate(1.10) contrast(1.05);
-}
-
-/* Stage 5: torn crowns burn where they fly.
-   The crown leaving each foe head glows amber, so the mechanic is
-   visible working before any banner explains it. */
+.beastwrap,
+.keeper,
+.foe,
 .crownfly {
-  filter:
-    drop-shadow(0 0 9px rgba(255, 176, 66, 0.85))
-    drop-shadow(0 4px 3px rgba(38, 24, 64, 0.30))
-    saturate(1.18);
+  overflow: visible;
 }
 
-/* Stage 6: damage bursts land with weight.
-   A hard shadow under each burst keeps the number readable at
-   small size and stops it floating over the foe feet. */
-.burst {
-  filter:
-    drop-shadow(0 5px 4px rgba(38, 24, 64, 0.40))
-    saturate(1.12) contrast(1.06);
+.beastwrap svg,
+.keeper svg,
+.foe svg,
+.crownfly svg {
+  max-width: none;
 }
 
-/* Stage 7: draft previews and the won parade share the depth.
-   Preview grafts and parade beasts get the same planted shadow,
-   so every frame shows one figure language, not three. */
-.preview svg,
-.parader svg,
-.bestbeast svg {
-  filter:
-    drop-shadow(0 7px 5px rgba(38, 24, 64, 0.34))
-    saturate(1.09) contrast(1.04);
-}
-.bestbeast svg {
-  transform: scale(1.03);
-  transform-origin: 50% 100%;
-}
-
-/* Stage 8: overflow guard for every figure layer above.
-   Transforms and shadows never take pointer events and never push
-   layout; banners, chips and panels keep their measured boxes. */
-.beastwrap, .keeper, .foe, .crownfly, .burst,
-.preview, .parader, .bestbeast {
+.crownfly {
   pointer-events: none;
 }
-.beastwrap svg, .keeper svg, .foe svg,
-.preview svg, .parader svg, .bestbeast svg {
-  max-width: 100%;
+
+.burst {
+  pointer-events: none;
 }

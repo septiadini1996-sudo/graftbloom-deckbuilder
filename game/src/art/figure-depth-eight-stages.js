@@ -1,107 +1,76 @@
-// Figure depth, eight additive stages over every actor:
-// 1 a darker contact crescent locks the beast to the ground,
-// 2 warm backlight follows the spine, crown and root-tail silhouette,
-// 3 bevel highlights separate the overlapping bark plates,
-// 4 a shadowed throat mane pushes the snarling head forward,
-// 5 brow, eye and jaw accents sharpen the expression at jury size,
-// 6 claw grooves and paw shadows give the feet real weight,
-// 7 sap beads and leaf veins make the root tail feel alive,
-// 8 keeper and foes receive the same grounding and edge light.
-// Figures only: score, RNG, HUD layout, palette and scene stay untouched.
-function contactCrescent() {
-  return `<ellipse cx="226" cy="286" rx="174" ry="12" fill="#102b20" opacity=".28"/>`
-    + `<path d="M82 282 Q226 304 370 282" fill="none" stroke="#0d241b"`
-    + ` stroke-width="5" stroke-linecap="round" opacity=".28"/>`
-    + [[128, 284], [176, 290], [286, 290], [330, 284]].map(([x, y]) =>
-      `<ellipse cx="${x}" cy="${y}" rx="30" ry="5" fill="#0d241b" opacity=".24"/>`).join('');
+// Clean silhouette face: one eye, one brow, muzzle, jaw, fangs.
+// Depth tricks are deleted with the rest of the scribble: no rim
+// light, no contact crescent, no glint, no breath, no pollen.
+// A face at jury size needs five big readable things and no more:
+// 1 one large amber eye with a slit pupil, angry and clear,
+// 2 one thick slanted brow over it, a single dark bar,
+// 3 one cream muzzle, flat, carrying one dark nose,
+// 4 one open jaw in deep red under the muzzle,
+// 5 three white fangs, plain triangles, hanging from the jaw line.
+// The head itself is one big flat shape. That is the whole face.
+
+import { flatOutline } from './figure-eight-more-stages.js';
+
+export function beastHead(crown) {
+  // The crown third of the graft: one large head, flat crown
+  // colour, thick dark edge. Bigger than before, because the
+  // head is what the jury reads first on the cover.
+  const skull = 'M320 152 Q308 62 366 40 Q424 48 428 114'
+    + ' Q426 172 386 192 L340 188 Q320 176 320 152Z';
+  return `<path d="${skull}" fill="${crown.color}"`
+    + ` ${flatOutline(crown.dark)}/>`;
 }
-function silhouetteLight(body, root) {
-  return `<path d="M104 158 L126 116 L184 96 L270 90 L338 108 L362 138"`
-    + ` fill="none" stroke="#fff0a8" stroke-width="4" stroke-linecap="round" opacity=".72"/>`
-    + `<path d="M326 96 L344 58 L382 44 L414 66 L426 102"`
-    + ` fill="none" stroke="#ffe9a8" stroke-width="3.6" stroke-linecap="round" opacity=".78"/>`
-    + `<path d="M54 190 C34 148 48 94 92 70 C116 58 140 70 142 92"`
-    + ` fill="none" stroke="${root.light}" stroke-width="4" stroke-linecap="round" opacity=".58"/>`
-    + `<path d="M122 210 L102 188 M338 190 L354 154" stroke="${body.light}"`
-    + ` stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
+
+export function angryEye() {
+  // Amber disc, slit pupil, thick brow. Three shapes, one glare.
+  const disc = `<circle cx="366" cy="104" r="15" fill="#ffb02e"/>`;
+  const pupil = `<path d="M366 92 L370 104 L366 116 L362 104Z"`
+    + ` fill="#241722"/>`;
+  const brow = `<path d="M338 78 L396 96" stroke="#241722"`
+    + ` stroke-width="11" stroke-linecap="round"/>`;
+  return disc + pupil + brow;
 }
-function plateBevels(body) {
-  const edges = [
-    'M128 128 L174 108 L216 118', 'M202 112 L254 102 L298 114',
-    'M116 170 L164 148 L210 158', 'M196 152 L252 140 L302 152',
-    'M142 208 L194 190 L244 198', 'M232 192 L286 184 L322 198',
-  ];
-  return edges.map(d => `<path d="${d}" fill="none" stroke="${body.light}"`
-    + ` stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".62"/>`).join('')
-    + `<path d="M132 140 L178 122 M214 126 L268 116 M148 184 L202 166`
-    + ` M242 168 L296 160" stroke="${body.dark}" stroke-width="2.6"`
-    + ` stroke-linecap="round" opacity=".42"/>`;
+
+export function muzzleAndNose() {
+  // Cream muzzle low on the head, dark nose at its front edge.
+  const muzzle = 'M368 126 L416 120 Q430 132 424 152'
+    + ' Q404 166 376 162 Q360 146 368 126Z';
+  const nose = 'M402 122 L426 134 L414 150 L396 138Z';
+  return `<path d="${muzzle}" fill="#f0e2c4"/>`
+    + `<path d="${nose}" fill="#2e1a24"/>`;
 }
-function throatMane(crown) {
-  return `<path d="M318 126 L292 146 L314 150 L288 172 L316 176`
-    + ` L292 202 L326 198 L330 156Z" fill="${crown.dark}" opacity=".72"/>`
-    + `<path d="M322 132 L304 148 M320 158 L300 174 M322 184 L304 198"`
-    + ` stroke="${crown.light}" stroke-width="3" stroke-linecap="round" opacity=".62"/>`
-    + `<path d="M332 116 q18 34 8 76" fill="none" stroke="#173626"`
-    + ` stroke-width="5" stroke-linecap="round" opacity=".3"/>`;
+
+export function openJaw() {
+  // Deep red jaw under the muzzle with three plain fangs.
+  // The bite that never lands should still look like a bite.
+  const jaw = 'M360 162 L422 156 L406 190 L368 192 L352 176Z';
+  const mouth = `<path d="${jaw}" fill="#5e1f2a"/>`;
+  const fangs = [
+    'M368 164 L374 186 L384 164Z',
+    'M392 162 L398 184 L408 162Z',
+    'M380 190 L386 174 L394 190Z',
+  ].map(d => `<path d="${d}" fill="#fff8e8"/>`).join('');
+  return mouth + fangs;
 }
-function expressionAccents(crown) {
-  return `<path d="M342 84 L398 106" stroke="#fff0a8" stroke-width="3.4"`
-    + ` stroke-linecap="round" opacity=".86"/>`
-    + `<circle cx="364" cy="112" r="3" fill="#ffffff"/>`
-    + `<path d="M348 126 L384 134" stroke="${crown.dark}" stroke-width="3"`
-    + ` stroke-linecap="round" opacity=".58"/>`
-    + `<path d="M368 164 Q396 174 422 160" fill="none" stroke="#ffb3a7"`
-    + ` stroke-width="3" stroke-linecap="round" opacity=".72"/>`
-    + `<path d="M404 128 q10 2 16 10" fill="none" stroke="#ffffff"`
-    + ` stroke-width="2.6" stroke-linecap="round" opacity=".8"/>`;
-}
-function weightedFeet() {
-  const feet = [[132, 280], [302, 280], [168, 282], [326, 282]];
-  return feet.map(([x, y]) =>
-    `<ellipse cx="${x}" cy="${y + 7}" rx="27" ry="5" fill="#0d241b" opacity=".3"/>`
-    + `<path d="M${x - 18} ${y} l-8 8 M${x} ${y + 1} l-4 9 M${x + 17} ${y} l0 9"`
-    + ` stroke="#173626" stroke-width="2.4" stroke-linecap="round" opacity=".48"/>`).join('');
-}
-function livingRoot(root) {
-  const sap = [[58, 166], [42, 122], [70, 82], [112, 62], [132, 96]]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.8" fill="#ffd166" opacity=".9"/>`
-      + `<circle cx="${x - 1.2}" cy="${y - 1.4}" r="1.3" fill="#fff7d6"/>`).join('');
-  const veins = `<path d="M48 178 q18 8 34 0 M36 132 q18 12 38 8`
-    + ` M58 86 q20 0 34 14 M104 58 q16 6 24 20" fill="none"`
-    + ` stroke="${root.light}" stroke-width="2.6" stroke-linecap="round" opacity=".72"/>`;
-  return veins + sap;
-}
-export function beastDepth(crown, body, root) {
-  return `<g pointer-events="none">${contactCrescent()}${silhouetteLight(body, root)}`
-    + `${plateBevels(body)}${throatMane(crown)}${livingRoot(root)}`
-    + `${weightedFeet()}${expressionAccents(crown)}</g>`;
-}
-export function keeperDepth() {
-  return `<g pointer-events="none">`
-    + `<ellipse cx="56" cy="165" rx="44" ry="6" fill="#102b20" opacity=".3"/>`
-    + `<path d="M28 38 Q56 24 84 38" fill="none" stroke="#fff0a8"`
-    + ` stroke-width="3" stroke-linecap="round" opacity=".85"/>`
-    + `<path d="M32 68 C26 98 30 124 38 140 M80 68 C88 96 86 122 78 140"`
-    + ` fill="none" stroke="#ffe0a3" stroke-width="3" stroke-linecap="round" opacity=".62"/>`
-    + `<path d="M42 78 L74 78 M40 104 L76 104" stroke="#d9a45c"`
-    + ` stroke-width="2" stroke-dasharray="4 4" opacity=".72"/>`
-    + `<path d="M34 156 h48 M38 162 h40" stroke="#2b1d2e" stroke-width="2.4"`
-    + ` stroke-linecap="round" opacity=".42"/></g>`;
-}
-export function foeDepth(foe, torn) {
-  const crownLight = torn
-    ? `<path d="M36 24 Q56 14 76 24" fill="none" stroke="#fff7d6"`
-      + ` stroke-width="3" stroke-linecap="round" opacity=".9"/>`
-    : `<path d="M34 18 Q56 6 78 18" fill="none" stroke="#fff0a8"`
-      + ` stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
-  return `<g pointer-events="none">`
-    + `<ellipse cx="56" cy="101" rx="46" ry="5" fill="#102b20" opacity=".3"/>`
-    + crownLight
-    + `<path d="M26 48 L36 28 L56 22 L80 30 L90 50" fill="none"`
-    + ` stroke="${foe.light}" stroke-width="3" stroke-linecap="round" opacity=".72"/>`
-    + `<path d="M30 72 q-4 14 2 24 M82 72 q4 14 -2 24" fill="none"`
-    + ` stroke="${foe.dark}" stroke-width="3" stroke-linecap="round" opacity=".48"/>`
-    + `<path d="M24 98 h28 M62 98 h28" stroke="#0d241b" stroke-width="2.4"`
-    + ` stroke-linecap="round" opacity=".42"/></g>`;
+
+export function foeFace(foe) {
+  // The same five-thing rule at foe size: two amber eyes under
+  // two slanted brows, cream muzzle, dark nose, red jaw, fangs.
+  const browL = `<path d="M28 42 L52 52" stroke="#241722"`
+    + ` stroke-width="7" stroke-linecap="round"/>`;
+  const browR = `<path d="M84 42 L60 52" stroke="#241722"`
+    + ` stroke-width="7" stroke-linecap="round"/>`;
+  const eyeL = `<circle cx="42" cy="60" r="8" fill="#ffb02e"/>`
+    + `<path d="M42 54 L45 60 L42 66 L39 60Z" fill="#241722"/>`;
+  const eyeR = `<circle cx="70" cy="60" r="8" fill="#ffb02e"/>`
+    + `<path d="M70 54 L73 60 L70 66 L67 60Z" fill="#241722"/>`;
+  const muzzle = `<path d="M38 72 L74 72 L80 86 L56 94 L32 86Z"`
+    + ` fill="#f0e2c4"/>`;
+  const nose = `<path d="M48 72 L64 72 L56 82Z" fill="#2e1a24"/>`;
+  const jaw = `<path d="M40 88 L72 88 L64 102 L48 102Z"`
+    + ` fill="#5e1f2a"/>`;
+  const fangs = `<path d="M46 89 L50 100 L56 89Z" fill="#fff8e8"/>`
+    + `<path d="M60 89 L64 100 L69 89Z" fill="#fff8e8"/>`;
+  void foe;
+  return browL + browR + eyeL + eyeR + muzzle + nose + jaw + fangs;
 }
