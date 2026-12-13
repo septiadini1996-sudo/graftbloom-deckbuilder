@@ -1,6 +1,7 @@
 // Cover: the grafted beast big in the middle, three torn crowns flying,
 // PLAN arithmetic under the fight, hand of part cards at the bottom.
-import { beastSvg, partIcon } from '../art/beast-you-can-read.js';
+import { partIcon } from '../art/beast-you-can-read.js';
+import { paintedBeastWithShadow } from '../art/painted-beast-sprite.js';
 import { keeperSvg, foeSvg, crownFlySvg, backdropHtml } from '../art/keeper-and-foes.js';
 import { planLine, seasonOfRoom } from '../plan/graft-math-you-can-check.js';
 import { FOOTER } from '../data/catalogue-counts.js';
@@ -49,7 +50,7 @@ export function coverHtml(state) {
   </svg>
   <div class="beastname"><div class="nm">${state.crown.name.toUpperCase()}<b>${state.body.name.toUpperCase()}</b><i>${state.root.name.toUpperCase()}</i></div>
   <span class="legendtag">LEGEND ×3</span></div>
-  <div class="beastwrap">${beastSvg(state.crown, state.body, state.root)}</div>
+  <div class="beastwrap">${paintedBeastWithShadow()}</div>
   <div class="keeper">${keeperSvg()}</div>
   <div class="intent">${state.foes.map(intentBox).join('')}</div>
   <div class="foes">${state.foes.map((f, i) =>
