@@ -93,9 +93,20 @@ export function treeBlooms(left) {
     + ` height="100%">${blooms}</svg></div>`;
 }
 
+export function flatSun() {
+  // One big flat sun disc high in the sky, no rays, no glow.
+  // A single warm shape the eye can rest on behind the figures.
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">`
+    + `<circle cx="880" cy="34" r="30" fill="#ffd166"/>`
+    + `<circle cx="880" cy="34" r="21" fill="#ffe29a"/>`
+    + `</svg></div>`;
+}
+
 export function cleanBackdrop() {
-  // The whole backdrop assembled: clouds, hills, blooms, trees.
-  return softCloud(150, 84, 118)
+  // The whole backdrop assembled: sun, clouds, hills, blooms, trees.
+  return flatSun()
+    + softCloud(150, 84, 118)
     + softCloud(560, 70, 92)
     + hillLayers()
     + hillBloomRow()
