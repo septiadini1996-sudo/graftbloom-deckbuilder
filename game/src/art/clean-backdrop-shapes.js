@@ -59,12 +59,49 @@ export function hillBloomRow() {
     + ` height="100%" preserveAspectRatio="none">${blooms}</svg></div>`;
 }
 
+export function hillGrassTufts() {
+  // Big flat grass tufts along the near hill, three blades each.
+  // Large triangles only: grass the jury can see, never scratch.
+  const spots = [90, 250, 430, 610, 790, 940];
+  const tufts = spots.map(x => {
+    const blades = [-14, 0, 14].map(off =>
+      `<path d="M ${x + off} 186 L ${x + off + 6} 158`
+      + ` L ${x + off + 13} 186Z" fill="#3f7d4a"/>`).join('');
+    return `<g>${blades}</g>`;
+  }).join('');
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">${tufts}</svg></div>`;
+}
+
+export function treeBlooms(left) {
+  // Three flat blooms in each tree canopy, echoing the crown.
+  const spots = [[22, 26], [40, 38], [28, 48]];
+  const colours = ['#ff8fb3', '#ffd166', '#ff8fb3'];
+  const blooms = spots.map(([x, y], i) => {
+    const petals = [0, 72, 144, 216, 288].map(a => {
+      const rad = (a * Math.PI) / 180;
+      const px = (x + Math.cos(rad) * 5).toFixed(1);
+      const py = (y + Math.sin(rad) * 5).toFixed(1);
+      return `<ellipse cx="${px}" cy="${py}" rx="5" ry="3.2"`
+        + ` fill="${colours[i]}" transform="rotate(${a} ${px} ${py})"/>`;
+    }).join('');
+    return `<g>${petals}<circle cx="${x}" cy="${y}" r="2.8"`
+      + ` fill="#fff3d6"/></g>`;
+  }).join('');
+  return `<div class="tree" style="left:${left}px;top:384px;`
+    + `width:48px;height:70px"><svg viewBox="0 0 60 86" width="100%"`
+    + ` height="100%">${blooms}</svg></div>`;
+}
+
 export function cleanBackdrop() {
   // The whole backdrop assembled: clouds, hills, blooms, trees.
   return softCloud(150, 84, 118)
     + softCloud(560, 70, 92)
     + hillLayers()
     + hillBloomRow()
+    + hillGrassTufts()
     + roundTree(4)
-    + roundTree(972);
+    + roundTree(972)
+    + treeBlooms(4)
+    + treeBlooms(972);
 }
