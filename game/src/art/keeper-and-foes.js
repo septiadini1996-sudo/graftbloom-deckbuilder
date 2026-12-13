@@ -4,6 +4,7 @@
 import { keeperPresence, foePresence } from './figure-eight-more-stages.js';
 import { keeperWeight, foeWeight } from './figure-weight-eight-stages.js';
 import { keeperTexture, foeTexture } from './figure-texture-eight-stages.js';
+import { keeperDepth, foeDepth } from './figure-depth-eight-stages.js';
 let figureCount = 0;
 function fid(tag) {
   figureCount += 1;
@@ -70,6 +71,7 @@ export function keeperSvg(w = 110, h = 170) {
   ${keeperPresence()}
   ${keeperWeight()}
   ${keeperTexture()}
+  ${keeperDepth()}
   </svg>`;
 }
 function foeEars(kind, foe) {
@@ -115,6 +117,7 @@ export function foeSvg(foe, torn = true) {
   ${foePresence(foe, torn)}
   ${foeWeight(foe, torn)}
   ${foeTexture(foe, torn)}
+  ${foeDepth(foe, torn)}
   </svg>`;
 }
 export function crownFlySvg(color) {

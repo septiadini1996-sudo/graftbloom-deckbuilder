@@ -11,6 +11,7 @@
 import { beastPresence } from './figure-eight-more-stages.js';
 import { beastWeight } from './figure-weight-eight-stages.js';
 import { beastTexture } from './figure-texture-eight-stages.js';
+import { beastDepth } from './figure-depth-eight-stages.js';
 let paintCount = 0;
 function uid(tag) {
   paintCount += 1;
@@ -165,6 +166,7 @@ export function beastSvg(crown, body, root, w = 430, h = 300) {
   ${beastPresence(crown, body, root)}
   ${beastWeight(crown, body, root)}
   ${beastTexture(crown, body, root)}
+  ${beastDepth(crown, body, root)}
   </svg>`;
 }
 export function partIcon(part, kind) {
