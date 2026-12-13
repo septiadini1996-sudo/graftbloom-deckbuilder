@@ -103,9 +103,24 @@ export function flatSun() {
     + `</svg></div>`;
 }
 
+export function distantBirds() {
+  // Two distant birds as plain wing arcs in the sky. Big enough
+  // to read, quiet enough to leave the figures alone.
+  const birds = [[300, 44], [356, 30], [640, 52]].map(([x, y]) =>
+    `<path d="M ${x - 16} ${y} Q ${x - 6} ${y - 10} ${x} ${y}"`
+    + ` fill="none" stroke="#3a5a7a" stroke-width="4"`
+    + ` stroke-linecap="round"/>`
+    + `<path d="M ${x} ${y} Q ${x + 6} ${y - 10} ${x + 16} ${y}"`
+    + ` fill="none" stroke="#3a5a7a" stroke-width="4"`
+    + ` stroke-linecap="round"/>`).join('');
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">${birds}</svg></div>`;
+}
+
 export function cleanBackdrop() {
-  // The whole backdrop assembled: sun, clouds, hills, blooms, trees.
+  // The whole backdrop assembled: sun, birds, clouds, hills, trees.
   return flatSun()
+    + distantBirds()
     + softCloud(150, 84, 118)
     + softCloud(560, 70, 92)
     + hillLayers()
