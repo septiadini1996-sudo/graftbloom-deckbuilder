@@ -53,14 +53,14 @@ export function coverHtml(state) {
   <div class="keeper">${keeperSvg()}</div>
   <div class="intent">${state.foes.map(intentBox).join('')}</div>
   <div class="foes">${state.foes.map((f, i) =>
-    `<div class="foe" style="left:${i * 118}px;top:${i % 2 ? 104 : 88}px">${foeSvg(f, f.torn)}</div>`).join('')}
+    `<div class="foe" style="left:${i * 118}px;top:${i % 2 ? 64 : 52}px">${foeSvg(f, f.torn)}</div>`).join('')}
   </div>
-  <div class="crownfly" style="right:286px;top:196px;transform:rotate(-18deg)">${crownFlySvg('#ff8fb3')}</div>
-  <div class="crownfly" style="right:168px;top:184px;transform:rotate(10deg)">${crownFlySvg('#ffd166')}</div>
-  <div class="crownfly" style="right:52px;top:198px;transform:rotate(24deg)">${crownFlySvg('#c39bff')}</div>
-  <div class="burst" style="right:258px;top:308px;transform:scale(.82)">-27</div>
-  <div class="burst" style="right:146px;top:308px;transform:scale(.82)">-27</div>
-  <div class="burst" style="right:34px;top:308px;transform:scale(.82)">-27</div>
+  <div class="crownfly" style="right:284px;top:161px;transform:rotate(-17deg)">${crownFlySvg('#ff8fb3')}</div>
+  <div class="crownfly" style="right:166px;top:151px;transform:rotate(11deg)">${crownFlySvg('#ffd166')}</div>
+  <div class="crownfly" style="right:50px;top:163px;transform:rotate(23deg)">${crownFlySvg('#c39bff')}</div>
+  <div class="burst" style="right:258px;top:296px;transform:scale(.7)">-27</div>
+  <div class="burst" style="right:146px;top:296px;transform:scale(.7)">-27</div>
+  <div class="burst" style="right:34px;top:296px;transform:scale(.7)">-27</div>
   <div class="tornline"><div class="big">3 CROWNS TORN OFF!</div><span class="sub">${plan.biteStopped} BITE NEVER LANDS</span></div>
   <div class="hpplate"><span class="hp">${state.hp}/${state.maxHp}</span><span class="guard">GUARD ${state.guard}</span><span class="thorns">THORNS ${state.thorns}</span></div>
   <div class="planbar"><span class="plan">PLAN</span><span>${plan.text}</span></div>
