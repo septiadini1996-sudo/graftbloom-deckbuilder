@@ -1,0 +1,70 @@
+// Clean backdrop shapes: hills, trees and clouds, flat and quiet.
+// The cover backdrop follows the figure rule: big flat shapes,
+// no texture, no small marks competing with the beast.
+// What lives here:
+// 1 two hill layers, plain sweeps of green across the stage,
+// 2 round trees at both edges, trunk and three flat canopies,
+// 3 two soft clouds, plain rounded bars in the sky,
+// 4 a row of flat blooms along the hill foot, echoing the crown.
+// The backdrop is scenery, not a second drawing. It stays calm
+// so the big clean figures carry the whole frame, and the water
+// of the interface never rises into the sky behind them.
+
+export function hillLayers() {
+  // Far hill pale, near hill deeper. Two sweeps, nothing else.
+  const far = 'M0 118 Q180 38 380 92 T760 76 T1024 104'
+    + ' L1024 190 L0 190Z';
+  const near = 'M0 152 Q240 84 520 130 T1024 140 L1024 190 L0 190Z';
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">`
+    + `<path d="${far}" fill="#9fd08a" opacity=".75"/>`
+    + `<path d="${near}" fill="#6fb46a"/></svg></div>`;
+}
+
+export function roundTree(left) {
+  // One tree: brown trunk, three overlapping flat canopies.
+  const trunk = `<path d="M26 56 L34 56 L37 86 L23 86Z" fill="#6b4429"/>`;
+  const canopyMain = `<circle cx="30" cy="32" r="28" fill="#3f7d4a"/>`;
+  const canopyLeft = `<circle cx="14" cy="44" r="16" fill="#5da653"/>`;
+  const canopyRight = `<circle cx="46" cy="44" r="16" fill="#2e6b33"/>`;
+  return `<div class="tree" style="left:${left}px;top:384px;`
+    + `width:48px;height:70px"><svg viewBox="0 0 60 86" width="100%"`
+    + ` height="100%">${trunk}${canopyMain}${canopyLeft}${canopyRight}`
+    + `</svg></div>`;
+}
+
+export function softCloud(left, top, width) {
+  // One plain cloud bar. No outline, no shading, no sparkle.
+  return `<div class="cloud" style="left:${left}px;top:${top}px;`
+    + `width:${width}px;height:30px"></div>`;
+}
+
+export function hillBloomRow() {
+  // Flat blooms along the hill foot, spaced wide and quiet.
+  // They echo the crown flowers without crowding the figures.
+  const spots = [120, 300, 520, 720, 900];
+  const colours = ['#ff8fb3', '#ffd166', '#c39bff', '#ff8fb3', '#ffd166'];
+  const blooms = spots.map((x, i) => {
+    const petals = [0, 72, 144, 216, 288].map(a => {
+      const rad = (a * Math.PI) / 180;
+      const px = (x + Math.cos(rad) * 7).toFixed(1);
+      const py = (168 + Math.sin(rad) * 7).toFixed(1);
+      return `<ellipse cx="${px}" cy="${py}" rx="7" ry="4.5"`
+        + ` fill="${colours[i]}" transform="rotate(${a} ${px} ${py})"/>`;
+    }).join('');
+    return `<g>${petals}<circle cx="${x}" cy="168" r="4"`
+      + ` fill="#fff3d6"/></g>`;
+  }).join('');
+  return `<div class="hills"><svg viewBox="0 0 1024 190" width="100%"`
+    + ` height="100%" preserveAspectRatio="none">${blooms}</svg></div>`;
+}
+
+export function cleanBackdrop() {
+  // The whole backdrop assembled: clouds, hills, blooms, trees.
+  return softCloud(150, 84, 118)
+    + softCloud(560, 70, 92)
+    + hillLayers()
+    + hillBloomRow()
+    + roundTree(4)
+    + roundTree(972);
+}

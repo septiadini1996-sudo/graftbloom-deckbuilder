@@ -14,6 +14,10 @@ import {
   keeperApronBloomRow, foeBelly, foeArms, foeBandageCross,
   foeCrownLeaves, foeCheekPatches,
 } from './clean-keeper-foe-shapes.js';
+import { cleanBackdrop } from './clean-backdrop-shapes.js';
+import {
+  crownBloomRow, flyingCrown, tornStitchRow, plantedSprout,
+} from './flat-crown-blooms.js';
 
 export function keeperSvg(w = 110, h = 170) {
   // Mira the gardener keeper, shears raised, seed pocket on apron.
@@ -55,7 +59,8 @@ export function keeperSvg(w = 110, h = 170) {
     + ` stroke-width="3.6" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 110 170" width="${w}" height="${h}"`
     + ` role="img" aria-label="Mira the gardener keeper">`
-    + shadow + legs + boots + keeperBootsBand() + coat + apron
+    + shadow + plantedSprout(88, 168) + legs + boots
+    + keeperBootsBand() + coat + apron
     + keeperApronBloomRow()
     + keeperSatchel() + armDown + armUp
     + shears + head + hair + hat + keeperHatBand() + keeperScarf()
@@ -77,11 +82,9 @@ export function foeSvg(foe, torn = true) {
     + `<g transform="translate(82 26) scale(.8)">`
     + earShape(foe.ears, foe, true) + `</g>`;
   const crown = torn
-    ? foeBandageCross()
+    ? foeBandageCross() + tornStitchRow()
     : foeCrownLeaves()
-      + flatFlower(36, 22, 8, '#ff8fb3')
-      + flatFlower(56, 14, 9, '#ffd166')
-      + flatFlower(76, 22, 8, '#c39bff');
+      + crownBloomRow(['#ff8fb3', '#ffd166', '#c39bff']);
   return `<svg viewBox="0 0 112 104" role="img" aria-label="${foe.name}">`
     + shadow + body + foeArms(foe) + ears + head
     + foeCheekPatches(foe) + foeBelly()
@@ -92,33 +95,12 @@ export function foeSvg(foe, torn = true) {
 export function crownFlySvg(color) {
   // The torn crown flying off: one green arc, three flat blooms.
   return `<svg viewBox="0 0 72 44" width="72" height="44" aria-hidden="true">`
-    + `<path d="M8 36 Q36 10 64 36" fill="none" stroke="#2e9e5b"`
-    + ` stroke-width="6" stroke-linecap="round"/>`
-    + flatFlower(14, 30, 8, color)
-    + flatFlower(36, 18, 9, color)
-    + flatFlower(58, 30, 8, color)
+    + flyingCrown(color)
     + `</svg>`;
 }
 
 export function backdropHtml() {
-  // Quiet backdrop: two flat hills, two round trees, two clouds.
-  // The water stays out of the interface and the sky stays calm,
-  // so the big flat figures carry the whole cover.
-  const tree = x => `<div class="tree" style="left:${x}px;top:384px;`
-    + `width:48px;height:70px"><svg viewBox="0 0 60 86" width="100%"`
-    + ` height="100%"><path d="M26 56 L34 56 L37 86 L23 86Z"`
-    + ` fill="#6b4429"/><circle cx="30" cy="32" r="28" fill="#3f7d4a"/>`
-    + `<circle cx="14" cy="44" r="16" fill="#5da653"/>`
-    + `<circle cx="46" cy="44" r="16" fill="#2e6b33"/></svg></div>`;
-  const hills = `<div class="hills"><svg viewBox="0 0 1024 190"`
-    + ` width="100%" height="100%" preserveAspectRatio="none">`
-    + `<path d="M0 118 Q180 38 380 92 T760 76 T1024 104 L1024 190`
-    + ` L0 190Z" fill="#9fd08a" opacity=".75"/>`
-    + `<path d="M0 152 Q240 84 520 130 T1024 140 L1024 190 L0 190Z"`
-    + ` fill="#6fb46a"/></svg></div>`;
-  return `<div class="cloud" style="left:150px;top:84px;width:118px;`
-    + `height:30px"></div>`
-    + `<div class="cloud" style="left:560px;top:70px;width:92px;`
-    + `height:24px"></div>`
-    + hills + tree(4) + tree(972);
+  // Quiet backdrop from the clean backdrop shapes: clouds, hills,
+  // a bloom row and two round trees, all flat and calm.
+  return cleanBackdrop();
 }
