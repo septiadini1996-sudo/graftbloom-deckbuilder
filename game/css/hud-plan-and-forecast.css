@@ -1,0 +1,11 @@
+.menuscreen{position:absolute;inset:0;background:linear-gradient(#8fd0f5,#cdeffd 50%,#b7dd8e);z-index:20;text-align:center}
+.menuscreen .mtitle{font-size:76px;font-weight:900;letter-spacing:2px;margin-top:64px;color:#ff7a45;-webkit-text-stroke:2.5px #fff;text-shadow:0 5px 0 #7a3b8f}
+.menuscreen .mtitle b{color:#2e9e5b}.menuscreen .mtitle i{color:#3d8fd1;font-style:normal}
+.menuscreen .msub{font-size:20px;font-weight:900;color:#3a2560;max-width:760px;margin:8px auto}
+.menuscreen .mbeast{width:430px;margin:6px auto}
+.menuscreen button{display:block;margin:10px auto;width:300px;height:54px;border-radius:14px;background:#35b558;color:#fff;font-weight:900;font-size:23px;border:3px dashed #d9ffd9;box-shadow:0 4px 0 #1d6b33}
+.menuscreen .malt{background:#7a3b8f;box-shadow:0 4px 0 #4a2160}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:40;background:#2b1d3a;color:#ffe9b8;font-weight:900;font-size:17px;border-radius:11px;padding:8px 18px;border:2px solid #ffd166;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.floatnum{position:absolute;z-index:35;font-size:36px;font-weight:900;color:#ffe45c;-webkit-text-stroke:1.5px #7a3b00;pointer-events:none;animation:floatup 1s ease-out forwards}
+@keyframes floatup{from{transform:translateY(0);opacity:1}to{transform:translateY(-56px);opacity:0}}
+.card:focus-visible,button:focus-visible{outline:3px solid #ffd166;outline-offset:2px}

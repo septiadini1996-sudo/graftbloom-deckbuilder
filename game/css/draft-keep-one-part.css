@@ -1,0 +1,26 @@
+.draftscreen{position:absolute;inset:38px 0 26px 0;background:linear-gradient(#d9b8e8,#f3d9e8 55%,#ffe3c2)}
+.drafttitle{text-align:center;font-size:44px;font-weight:900;letter-spacing:.5px;color:#2b1d3a;padding-top:10px}
+.drafttitle b{color:#e8a020}
+.offers{display:flex;gap:18px;justify-content:center;margin-top:16px}
+.offer{text-align:center}
+.offer .otag{font-size:12.5px;font-weight:900;color:#fff;background:#7a3b8f;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:5px;letter-spacing:.4px}
+.offer .otag.road{background:#5b7a8e}.offer .otag.tool{background:#8e5ba7}
+.offer .card{width:148px;height:166px;margin:0 auto}
+.offer .card svg{width:88px;height:60px}
+.offer .card .cname{font-size:19px}
+.offer .card .ceff{font-size:15px}
+.graftpreview{position:absolute;left:70px;bottom:58px;width:690px;background:#fff8e6;border:3px solid #d9c49a;border-radius:16px;padding:8px 14px 6px}
+.graftpreview .gp{font-size:19px;font-weight:900;color:#3d8fd1;letter-spacing:.5px}
+.graftpreview .gp b{color:#2b1d3a}
+.previews{display:flex;gap:10px;margin-top:2px}
+.preview{flex:1;text-align:center;border-radius:11px;padding:3px 4px 5px}
+.preview svg{width:150px;height:104px}
+.preview .pn{font-weight:900;font-size:16px}
+.preview .pe{font-size:13.5px;font-weight:800;color:#5b2d8e}
+.draftside{position:absolute;right:34px;bottom:64px;width:196px;background:#3a2560;color:#fff;border:3px dashed #ffd166;border-radius:15px;padding:12px;text-align:center;font-weight:900}
+.draftside .gold{color:#ffd166;font-size:19px}
+.draftside .deckn{font-size:16px;margin:4px 0}
+.draftside .tornn{font-size:14.5px;color:#ffb3b3}
+.draftside button{width:100%;height:46px;background:#35b558;border:3px dashed #d9ffd9;border-radius:11px;color:#fff;font-weight:900;font-size:19px;margin-top:10px}
+.draftside .leave{width:100%;height:34px;background:#6b5b8e;border:none;border-radius:9px;color:#fff;font-weight:900;font-size:14px;margin-top:7px}
+.plantnote{position:absolute;left:70px;bottom:30px;font-weight:900;font-size:15px;color:#2e6b33}

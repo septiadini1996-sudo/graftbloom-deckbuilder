@@ -1,0 +1,19 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#241a3d;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#2b1d3a}
+#stage{width:1024px;height:640px;margin:0 auto;position:relative;overflow:hidden;background:#bfe3f2;transform-origin:top center}
+button{font:inherit;cursor:pointer;border:none}
+.topbar{height:38px;background:#3a2560;color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;font-weight:800;font-size:15px}
+.logo{font-size:24px;letter-spacing:.5px}
+.logo .g1{color:#ff8a5c}.logo .g2{color:#ffd166}.logo .g3{color:#7ee08a}.logo .g4{color:#6ec6ff}
+.topbar .sp{flex:1}
+.chip{background:#fff;color:#2b1d3a;border-radius:8px;padding:3px 9px;font-size:14px}
+.keycap{background:#fff;color:#2b1d3a;border-radius:6px;padding:2px 7px;font-size:12px;box-shadow:0 2px 0 #b9a8d9}
+.footer{position:absolute;left:0;right:0;bottom:0;height:26px;background:#3a2560;color:#ffe9b8;display:flex;align-items:center;justify-content:center;font-size:12px;white-space:nowrap;font-weight:700;letter-spacing:.2px;z-index:30}
+.stakes{height:30px;background:#fff3d6;color:#5b2d8e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14.5px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;border-bottom:3px solid #e8b64c}
+.sky{position:absolute;inset:68px 0 26px 0;background:linear-gradient(#a8dcf5 0%,#cdeffd 42%,#eaf7d8 68%,#b7dd8e 100%)}
+.hills{position:absolute;left:0;right:0;bottom:120px;height:190px;pointer-events:none}
+.ground{position:absolute;left:0;right:0;bottom:26px;height:150px;background:linear-gradient(#9ed07a,#6faf4e);border-top:4px solid #5d9c42}
+.path{position:absolute;left:0;right:0;bottom:118px;height:34px;background:#e8d9ae;border-top:3px dashed #c9b078;border-bottom:3px dashed #c9b078;opacity:.9}
+.tree{position:absolute;pointer-events:none}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.92;pointer-events:none}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}

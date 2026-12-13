@@ -1,0 +1,22 @@
+.mapscreen{position:absolute;inset:38px 0 26px 0;background:linear-gradient(#ffe3a3,#ffd9a0 55%,#f7c98b)}
+.acttitle{text-align:center;padding-top:8px}
+.acttitle .a1{font-size:42px;font-weight:900;letter-spacing:1px;color:#2b1d3a}
+.acttitle .a1 b{color:#e23b3b}
+.acttitle .a2{font-size:19px;font-weight:900;color:#7a3b00;letter-spacing:.6px}
+.mapboard{position:absolute;left:26px;top:112px;width:790px;height:392px;background:#fff3d6;border:4px solid #b98a4c;border-radius:18px;box-shadow:inset 0 0 0 3px #fff}
+.mapboard .grid{position:absolute;inset:0;background:repeating-conic-gradient(#f7e3b8 0 25%,#f2d9a4 0 50%) 0 0/96px 96px;border-radius:14px;opacity:.65}
+.node{position:absolute;width:52px;height:52px;border-radius:50%;border:3px dashed rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 3px 0 rgba(43,29,58,.4);z-index:2}
+.node small{position:absolute;right:-4px;bottom:-4px;background:#fff;border-radius:8px;font-size:11px;font-weight:900;padding:0 4px;color:#2b1d3a}
+.node.you{outline:4px solid #e23b3b;outline-offset:2px}
+.youlab{position:absolute;background:#e23b3b;color:#fff;font-weight:900;font-size:12px;border-radius:5px;padding:0 7px;z-index:3}
+.route{position:absolute;inset:0;z-index:1}
+.bosspanel{position:absolute;right:24px;top:112px;width:176px;height:392px;background:#3a2560;border:4px dashed #ffd166;border-radius:16px;color:#fff;text-align:center;padding:12px 8px}
+.bosspanel .bt{font-size:15px;font-weight:900;letter-spacing:2px;color:#ffd166}
+.bosspanel .bn{font-size:21px;font-weight:900;line-height:1.1;margin:2px 0 6px}
+.bosspanel svg{width:150px;height:150px}
+.bosspanel .second{font-size:13px;font-weight:800;color:#ffb3b3;line-height:1.25;margin-top:6px}
+.bosspanel .away{background:#e23b3b;border-radius:8px;font-weight:900;padding:5px 0;margin-top:10px;font-size:16px}
+.mapchoices{position:absolute;left:26px;bottom:52px;width:790px;display:flex;gap:12px;z-index:5}
+.mapchoices button{flex:1;height:38px;border-radius:10px;color:#fff;font-weight:900;font-size:16.5px;box-shadow:0 3px 0 rgba(43,29,58,.45)}
+.maplegend{position:absolute;left:26px;right:24px;bottom:8px;display:flex;justify-content:space-between;font-weight:900;font-size:15px;color:#2b1d3a}
+.maplegend i{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:-3px;margin-right:5px;border:2px dashed #fff}
