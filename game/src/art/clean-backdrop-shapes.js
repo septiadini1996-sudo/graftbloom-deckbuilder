@@ -134,10 +134,10 @@ export function cleanBackdrop() {
   // The whole backdrop assembled: sun, birds, clouds, hills, trees.
   return flatSun()
     + distantBirds()
-    + gardenFence()
     + softCloud(150, 84, 118)
     + softCloud(560, 70, 92)
     + hillLayers()
+    + gardenFence()
     + hillBloomRow()
     + hillGrassTufts()
     + roundTree(4)
