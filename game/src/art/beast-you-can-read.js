@@ -8,6 +8,7 @@
 // 7 root tail armed with thorns and a blade tip,
 // 8 graft seams and buttons still stitching the three parts.
 // Layered light over dark, but the silhouette bites first.
+import { beastPresence } from './figure-eight-more-stages.js';
 let paintCount = 0;
 function uid(tag) {
   paintCount += 1;
@@ -159,6 +160,7 @@ export function beastSvg(crown, body, root, w = 430, h = 300) {
   <path d="M130 96 L112 152 L128 222" fill="none" stroke="#fff3d6" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" opacity=".9"/>
   ${[[320,106],[314,152],[320,198],[124,124],[116,174],[128,218]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${i%2?'#e8b13c':'#c22e4a'}" stroke="#5e3418" stroke-width="2"/><circle cx="${x-2}" cy="${y-2}" r="1.8" fill="#fff"/>`).join('')}
   ${beastFinish(crown, body, root)}
+  ${beastPresence(crown, body, root)}
   </svg>`;
 }
 export function partIcon(part, kind) {
