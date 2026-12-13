@@ -1,6 +1,6 @@
-// Keeper and foes in the same painterly language as the beast:
-// layered gradients, fur strokes, contact shadows and rim light,
-// so no figure on the cover reads as a flat storybook cut-out.
+// Keeper and foes in the same fierce language as the beast:
+// angular silhouettes, slanted brows, fangs and claw scars,
+// so no figure on the cover reads as a cute storybook cut-out.
 let figureCount = 0;
 function fid(tag) {
   figureCount += 1;
@@ -87,19 +87,21 @@ export function foeSvg(foe, torn = true) {
   <path d="M28 70 q-6 18 0 28 l16 0 q0-16 4-26Z" fill="${foe.dark}"/>
   <path d="M68 70 q4 16 2 28 l16 0 q4-16-2-28Z" fill="${foe.dark}"/>
   <ellipse cx="36" cy="99" rx="13" ry="5" fill="${foe.dark}"/><ellipse cx="78" cy="99" rx="13" ry="5" fill="${foe.dark}"/>
-  <path d="M24 58 C24 34 40 22 56 22 C74 22 88 36 88 60 C88 84 74 96 56 96 C38 96 24 82 24 58Z" fill="url(#${g}fur)"/>
-  <ellipse cx="56" cy="78" rx="20" ry="16" fill="#fff1dc" opacity=".92"/>
+  <path d="M22 62 L28 34 L46 22 L70 24 L88 40 L90 68 L76 92 L48 96 L28 84Z" fill="url(#${g}fur)" stroke="${foe.dark}" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M36 78 L56 68 L76 78 L68 94 L44 94Z" fill="#e9d9bd" opacity=".92"/>
   <path d="M42 74 q14 8 28 0" fill="none" stroke="#d9c49a" stroke-width="2.2" stroke-dasharray="5 4"/>
   ${foeEars(foe.ears, foe)}
   <path d="M28 44 C32 24 80 24 84 44 C70 34 42 34 28 44Z" fill="${foe.light}" opacity=".65"/>
   ${crown}
-  <path d="M34 48 l14 5 M78 48 l-14 5" stroke="${foe.dark}" stroke-width="4.4" stroke-linecap="round"/>
-  <ellipse cx="43" cy="57" rx="5.4" ry="7" fill="#241722"/><ellipse cx="69" cy="57" rx="5.4" ry="7" fill="#241722"/>
-  <circle cx="41" cy="54" r="2" fill="#fff"/><circle cx="67" cy="54" r="2" fill="#fff"/>
-  <ellipse cx="56" cy="68" rx="13" ry="9" fill="#fff1dc"/>
-  <ellipse cx="56" cy="64" rx="5.4" ry="4" fill="#3a2430"/>
-  <path d="M46 73 q10 6 20 0 M50 76 l3 8 5-7 M62 76 l3 8 5-7" fill="#fff" stroke="#8a4b3a" stroke-width="1.8" stroke-linejoin="round"/>
-  <ellipse cx="34" cy="67" rx="7" ry="4.6" fill="#ff9d8a" opacity=".55"/><ellipse cx="78" cy="67" rx="7" ry="4.6" fill="#ff9d8a" opacity=".55"/>
+  <path d="M32 44 l18 8 M80 44 l-18 8" stroke="#241722" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M36 54 L50 58 L46 66 L36 62Z" fill="#ffb02e" stroke="#241722" stroke-width="2"/>
+  <path d="M76 54 L62 58 L66 66 L76 62Z" fill="#ffb02e" stroke="#241722" stroke-width="2"/>
+  <path d="M43 55 l1 9 M69 55 l-1 9" stroke="#241722" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M44 68 L68 68 L72 78 L56 84 L40 78Z" fill="#e9d9bd"/>
+  <path d="M50 66 L62 66 L56 74Z" fill="#2e1a24"/>
+  <path d="M42 78 L70 78 L64 92 L48 92Z" fill="#5e1f2a"/>
+  <path d="M46 79 l3 11 6 -10 M60 79 l3 11 6 -10" fill="#fff8e8" stroke="#8a4b3a" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M28 66 l10 6 M27 74 l11 4 M84 66 l-10 6 M85 74 l-11 4" stroke="#fff3d6" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
   <path d="M30 62 q-6 10 0 20 M82 62 q6 10 0 20 M36 34 q-4 10 0 18 M76 34 q4 10 0 18" fill="none" stroke="${foe.dark}" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
   <path d="M24 66 q-12 4-14 16 l16 4 q2-10 6-16Z" fill="url(#${g}fur)"/>
   <path d="M88 66 q12 4 14 16 l-16 4 q-2-10-6-16Z" fill="url(#${g}fur)"/>
