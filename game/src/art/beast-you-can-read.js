@@ -62,6 +62,36 @@ function earShape(kind, crown, flip) {
   if (kind === 'antler') return `<path d="M0 8 Q -6 -34 -26 -52 M-8 -28 Q -28 -34 -38 -48 M-4 -40 Q 4 -58 -4 -72" fill="none" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>`;
   return `<path d="M-17 12 L ${-24 * s} -46 L ${10 * s} -64 L ${22 * s} -16 L 15 14Z" fill="${crown.color}" stroke="${crown.dark}" stroke-width="2" stroke-linejoin="round"/><path d="M-7 5 L ${-11 * s} -34 L ${8 * s} -48 L ${13 * s} -12 L 7 7Z" fill="#8e2f35"/><path d="M-15 9 L ${-20 * s} -40 L ${9 * s} -58" fill="none" stroke="${crown.light}" stroke-width="3" stroke-linejoin="round" opacity=".75"/>`;
 }
+// v1.8 figure finish, eight additive stages over the fierce beast:
+// 1 warm rim light tracing the spine so the silhouette lifts off the sky,
+// 2 deep belly shadow under the torso, grounding the mass,
+// 3 shoulder and hip muscle shading with curved shadow arcs,
+// 4 paw pads and claw shadows where the feet meet the ground,
+// 5 eye glint, brow highlight, nostril shine and a tongue in the jaw,
+// 6 thorn highlights and dew drops along the root tail,
+// 7 pollen sparkles drifting off the crown flowers,
+// 8 button shadows on the graft seams so the stitching sits on the body.
+function beastFinish(crown, body, root) {
+  const rim = `<path d="M112 128 L158 102 L242 92 L322 100 L356 128" fill="none" stroke="#ffe9a8" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  const belly = `<path d="M128 206 L184 230 L258 228 L318 208 L300 234 L204 244 L146 230Z" fill="${body.dark}" opacity=".38"/>`;
+  const muscle = `<path d="M300 122 q26 34 10 76 M306 132 q18 28 8 58 M138 132 q-14 36 2 70 M150 140 q-8 28 2 54" fill="none" stroke="${body.dark}" stroke-width="5" stroke-linecap="round" opacity=".4"/>`
+    + `<path d="M286 118 q20 30 8 64 M158 126 q-10 30 0 58" fill="none" stroke="${body.light}" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+  const paws = [[138, 282], [296, 282]].map(([x, y]) =>
+    `<ellipse cx="${x}" cy="${y}" rx="24" ry="6" fill="#173626" opacity=".45"/>`
+    + `<ellipse cx="${x - 4}" cy="${y - 8}" rx="9" ry="5" fill="#e8a7b8" opacity=".8"/>`).join('');
+  const face = `<circle cx="360" cy="112" r="3.4" fill="#fffbe8"/>`
+    + `<path d="M346 92 L392 110" stroke="${crown.light}" stroke-width="4" stroke-linecap="round" opacity=".8"/>`
+    + `<ellipse cx="412" cy="130" rx="4" ry="2.4" fill="#fff" opacity=".75" transform="rotate(24 412 130)"/>`
+    + `<path d="M388 176 q12 10 24 2 q-4 12 -14 12 q-10 0 -10 -14Z" fill="#d96a7e"/>`;
+  const tail = `<path d="M44 142 l-16 -4 M52 96 l-14 -10 M88 56 l-6 -18" stroke="${root.light}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`
+    + [[70, 150], [58, 112], [96, 72]].map(([x, y]) =>
+      `<circle cx="${x}" cy="${y}" r="3.6" fill="#bfe6ff" opacity=".9"/><circle cx="${x - 1}" cy="${y - 1}" r="1.3" fill="#fff"/>`).join('');
+  const pollen = [[338, 34], [366, 24], [396, 32], [420, 44], [352, 44]].map(([x, y], i) =>
+    `<path d="M${x} ${y - 5} L${x + 1.6} ${y - 1.6} L${x + 5} ${y} L${x + 1.6} ${y + 1.6} L${x} ${y + 5} L${x - 1.6} ${y + 1.6} L${x - 5} ${y} L${x - 1.6} ${y - 1.6}Z" fill="${i % 2 ? '#ffd166' : '#fff3b0'}" opacity=".95"/>`).join('');
+  const seams = [[322, 108], [316, 154], [322, 200], [126, 126], [118, 176], [130, 220]].map(([x, y]) =>
+    `<circle cx="${x + 2}" cy="${y + 3}" r="6" fill="#173626" opacity=".3"/>`).join('');
+  return `<g pointer-events="none">${seams}${belly}${muscle}${rim}${tail}${paws}${face}${pollen}</g>`;
+}
 export function beastSvg(crown, body, root, w = 430, h = 300) {
   const g = uid('beast');
   return `<svg viewBox="0 0 430 300" width="${w}" height="${h}" role="img" aria-label="${crown.name} ${body.name} ${root.name} grafted beast">
@@ -128,6 +158,7 @@ export function beastSvg(crown, body, root, w = 430, h = 300) {
   <path d="M326 84 L308 138 L320 204" fill="none" stroke="#fff3d6" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
   <path d="M130 96 L112 152 L128 222" fill="none" stroke="#fff3d6" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round" opacity=".9"/>
   ${[[320,106],[314,152],[320,198],[124,124],[116,174],[128,218]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="6" fill="${i%2?'#e8b13c':'#c22e4a'}" stroke="#5e3418" stroke-width="2"/><circle cx="${x-2}" cy="${y-2}" r="1.8" fill="#fff"/>`).join('')}
+  ${beastFinish(crown, body, root)}
   </svg>`;
 }
 export function partIcon(part, kind) {
