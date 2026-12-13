@@ -97,6 +97,16 @@ export function keeperApronBloomRow() {
   return blooms;
 }
 
+export function keeperWateringCan() {
+  // A flat watering can at Mira's feet: body, spout, handle.
+  // The planted parts bloom because somebody waters them.
+  const body = `<path d="M6 146 L30 146 L34 166 L10 166Z" fill="#3d8fd1"/>`;
+  const spout = `<path d="M30 150 L46 138 L50 144 L34 156Z" fill="#2f6fa8"/>`;
+  const handle = `<path d="M10 146 Q18 132 30 146" fill="none"`
+    + ` stroke="#2f6fa8" stroke-width="5" stroke-linecap="round"/>`;
+  return body + spout + handle;
+}
+
 export function keeperBootsBand() {
   // One flat stripe across each boot, matching the hat band.
   const left = `<rect x="24" y="156" width="30" height="5" fill="#e23b3b"/>`;

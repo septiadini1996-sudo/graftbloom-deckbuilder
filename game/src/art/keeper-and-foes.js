@@ -11,7 +11,8 @@ import { earShape, flatFlower } from './figure-texture-eight-stages.js';
 import { foeFace } from './figure-depth-eight-stages.js';
 import {
   keeperScarf, keeperSatchel, keeperHatBand, keeperBootsBand,
-  keeperApronBloomRow, foeBelly, foeArms, foeBandageCross,
+  keeperApronBloomRow, keeperWateringCan, foeBelly, foeArms,
+  foeBandageCross,
   foeCrownLeaves, foeCheekPatches,
 } from './clean-keeper-foe-shapes.js';
 import { cleanBackdrop } from './clean-backdrop-shapes.js';
@@ -59,7 +60,8 @@ export function keeperSvg(w = 110, h = 170) {
     + ` stroke-width="3.6" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 110 170" width="${w}" height="${h}"`
     + ` role="img" aria-label="Mira the gardener keeper">`
-    + shadow + plantedSprout(88, 168) + legs + boots
+    + shadow + plantedSprout(88, 168) + keeperWateringCan()
+    + legs + boots
     + keeperBootsBand() + coat + apron
     + keeperApronBloomRow()
     + keeperSatchel() + armDown + armUp
