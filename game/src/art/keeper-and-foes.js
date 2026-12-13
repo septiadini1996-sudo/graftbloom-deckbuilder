@@ -16,6 +16,7 @@ import {
   foeCrownLeaves, foeCheekPatches,
 } from './clean-keeper-foe-shapes.js';
 import { cleanBackdrop } from './clean-backdrop-shapes.js';
+import { keeperCelShade, foeCelShade } from './cel-cartoon-beast.js';
 import {
   crownBloomRow, flyingCrown, tornStitchRow, plantedSprout,
 } from './flat-crown-blooms.js';
@@ -66,6 +67,7 @@ export function keeperSvg(w = 110, h = 170) {
     + keeperApronBloomRow()
     + keeperSatchel() + armDown + armUp
     + shears + head + hair + hat + keeperHatBand() + keeperScarf()
+    + keeperCelShade()
     + face
     + `</svg>`;
 }
@@ -90,6 +92,7 @@ export function foeSvg(foe, torn = true) {
   return `<svg viewBox="0 0 112 104" role="img" aria-label="${foe.name}">`
     + shadow + body + foeArms(foe) + ears + head
     + foeCheekPatches(foe) + foeBelly()
+    + foeCelShade(foe)
     + foeFace(foe) + crown
     + `</svg>`;
 }

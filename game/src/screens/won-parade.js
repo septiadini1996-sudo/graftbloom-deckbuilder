@@ -1,7 +1,6 @@
 // Won: the parade of grafted beasts, bosses crossed out, ledger open.
 import { topbar, footer } from './cover-fight.js';
-import { beastSvg } from '../art/beast-you-can-read.js';
-import { paintedBeastWithShadow } from '../art/painted-beast-sprite.js';
+import { celBeastSvg } from '../art/cel-cartoon-beast.js';
 import { keeperSvg, foeSvg } from '../art/keeper-and-foes.js';
 import { CROWNS, BODIES, ROOTS, findPart, graftName } from '../data/species-you-can-count.js';
 import { BOSSES } from '../data/bosses/index.js';
@@ -20,7 +19,7 @@ export function wonHtml(state) {
     <div class="wontitle"><div class="w1">RUN WON</div><div class="w2">4 ACTS · 52 ROOMS · 4 BOSSES BEATEN · 59 CROWNS TORN</div></div>
     <div class="parade"><div class="hill"></div><div class="road"></div>
       ${parade.map((p, i) => `<div class="parader" style="left:${p.x}px;bottom:${i === 0 ? 34 : 44}px;width:${p.w}px">
-        ${i === 0 ? paintedBeastWithShadow() : beastSvg(p.crown, p.body, p.root, p.w, p.w * 0.62)}
+        ${celBeastSvg(p.crown, p.body, p.root, i === 0 ? 214 : p.w, (i === 0 ? 214 : p.w) * 0.677)}
         <div class="pn">${graftName(p.crown, p.body, p.root)}</div><span class="pt ${p.cls}">${p.tag}</span></div>`).join('')}
       <div class="parader" style="right:2px;bottom:96px;width:58px">${keeperSvg(58, 90)}</div>
     </div>
@@ -41,7 +40,7 @@ export function menuHtml(state) {
   return `<div class="menuscreen">
     <div class="mtitle">GRAFT<b>BLO</b><i>OM</i></div>
     <div class="msub">Graft a crown, a body and a root into one garden beast. Tear off their crowns and the bite never lands — plant what you tear, it blooms two rooms later by season.</div>
-    <div class="mbeast">${paintedBeastWithShadow()}</div>
+    <div class="mbeast">${celBeastSvg(state.crown, state.body, state.root, 452, 330, graftName(state.crown, state.body, state.root))}</div>
     <button data-act="cover">▶ SEW A RUN</button>
     <button class="malt" data-act="map">MAP · ACT 2</button>
   </div>`;

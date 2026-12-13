@@ -1,7 +1,8 @@
 // Draft: keep one part you tore off, preview the graft it makes, or
 // plant them all and let the season decide.
 import { topbar, footer } from './cover-fight.js';
-import { beastSvg, partIcon } from '../art/beast-you-can-read.js';
+import { partIcon } from '../art/beast-you-can-read.js';
+import { celBeastSvg } from '../art/cel-cartoon-beast.js';
 import { CROWNS, BODIES, ROOTS, findPart, graftName } from '../data/species-you-can-count.js';
 function offerCard(tag, tagClass, type, color, part, kind, name, eff, sub) {
   return `<div class="offer"><span class="otag ${tagClass}">${tag}</span>
@@ -28,7 +29,7 @@ export function draftHtml(state) {
     </div>
     <div class="graftpreview"><div class="gp">EELVINE ROOT <b>WITH THE PARTS YOU CARRY</b> · PLANT THE REST, BLOOM RM 42 AUTUMN +90 GOLD</div>
       <div class="previews">${previews.map(p => `<div class="preview" style="background:${p.bg}">
-        <span class="legendtag">LEGEND ×3</span>${beastSvg(p.crown, p.body, p.root, 196, 104)}
+        <span class="legendtag">LEGEND ×3</span>${celBeastSvg(p.crown, p.body, p.root, 168, 104)}
         <div class="pn">${graftName(p.crown, p.body, p.root)}</div><div class="pe">${p.eff}</div></div>`).join('')}
       </div></div>
     <div class="draftside"><div class="gold">+20 GOLD</div><div class="deckn">DECK 34 CARDS</div>

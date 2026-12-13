@@ -1,7 +1,7 @@
 // Cover: the grafted beast big in the middle, three torn crowns flying,
 // PLAN arithmetic under the fight, hand of part cards at the bottom.
 import { partIcon } from '../art/beast-you-can-read.js';
-import { paintedBeastWithShadow } from '../art/painted-beast-sprite.js';
+import { celBeastSvg } from '../art/cel-cartoon-beast.js';
 import { keeperSvg, foeSvg, crownFlySvg, backdropHtml } from '../art/keeper-and-foes.js';
 import { planLine, seasonOfRoom } from '../plan/graft-math-you-can-check.js';
 import { FOOTER } from '../data/catalogue-counts.js';
@@ -50,11 +50,11 @@ export function coverHtml(state) {
   </svg>
   <div class="beastname"><div class="nm">${state.crown.name.toUpperCase()}<b>${state.body.name.toUpperCase()}</b><i>${state.root.name.toUpperCase()}</i></div>
   <span class="legendtag">LEGEND ×3</span></div>
-  <div class="beastwrap">${paintedBeastWithShadow()}</div>
+  <div class="beastwrap">${celBeastSvg(state.crown, state.body, state.root)}</div>
   <div class="keeper">${keeperSvg()}</div>
   <div class="intent">${state.foes.map(intentBox).join('')}</div>
   <div class="foes">${state.foes.map((f, i) =>
-    `<div class="foe" style="left:${i * 118}px;top:${i % 2 ? 64 : 52}px">${foeSvg(f, f.torn)}</div>`).join('')}
+    `<div class="foe" style="left:${i * 118}px;top:${i % 2 ? 64 : 52}px">${foeSvg(f, f.torn)}<span class="fname">${f.name}</span></div>`).join('')}
   </div>
   <div class="crownfly" style="right:284px;top:161px;transform:rotate(-17deg)">${crownFlySvg('#ff8fb3')}</div>
   <div class="crownfly" style="right:166px;top:151px;transform:rotate(11deg)">${crownFlySvg('#ffd166')}</div>

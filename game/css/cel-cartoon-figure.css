@@ -1,0 +1,58 @@
+/* Flat vector cartoon figures with light cel shading.
+   One dark contour, two shade levels, oval ground shadow,
+   nameplate under the figure. No drop-shadow filters: the
+   oval shadow inside each drawing is the grounding, and a
+   second blurred shadow would soften the contour law. */
+.beastwrap {
+  left: 156px;
+  top: 104px;
+  width: 474px;
+  height: auto;
+  z-index: 5;
+}
+.celbeast {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+.keeper {
+  filter: none;
+}
+.foes {
+  top: 110px;
+}
+.foe svg {
+  width: 106px;
+  height: 98px;
+  filter: none;
+}
+.foe .fname {
+  display: inline-block;
+  margin-top: 1px;
+  background: #3a2560;
+  border: 2px solid #ffd166;
+  border-radius: 999px;
+  padding: 0 9px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: .4px;
+  white-space: nowrap;
+}
+.parader .celbeast {
+  margin: 0 auto;
+}
+.menuscreen .mbeast {
+  width: 452px;
+}
+.preview .celbeast {
+  width: 168px;
+  height: 104px;
+  margin: 0 auto;
+}
+.celnameplate text {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
