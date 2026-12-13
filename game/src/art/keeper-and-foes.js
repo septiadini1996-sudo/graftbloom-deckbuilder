@@ -9,6 +9,11 @@
 import { groundShadow, flatOutline } from './figure-eight-more-stages.js';
 import { earShape, flatFlower } from './figure-texture-eight-stages.js';
 import { foeFace } from './figure-depth-eight-stages.js';
+import {
+  keeperScarf, keeperSatchel, keeperHatBand, keeperBootsBand,
+  keeperApronBloomRow, foeBelly, foeArms, foeBandageCross,
+  foeCrownLeaves, foeCheekPatches,
+} from './clean-keeper-foe-shapes.js';
 
 export function keeperSvg(w = 110, h = 170) {
   // Mira the gardener keeper, shears raised, seed pocket on apron.
@@ -50,8 +55,11 @@ export function keeperSvg(w = 110, h = 170) {
     + ` stroke-width="3.6" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 110 170" width="${w}" height="${h}"`
     + ` role="img" aria-label="Mira the gardener keeper">`
-    + shadow + legs + boots + coat + apron + armDown + armUp
-    + shears + head + hair + hat + face
+    + shadow + legs + boots + keeperBootsBand() + coat + apron
+    + keeperApronBloomRow()
+    + keeperSatchel() + armDown + armUp
+    + shears + head + hair + hat + keeperHatBand() + keeperScarf()
+    + face
     + `</svg>`;
 }
 
@@ -69,13 +77,15 @@ export function foeSvg(foe, torn = true) {
     + `<g transform="translate(82 26) scale(.8)">`
     + earShape(foe.ears, foe, true) + `</g>`;
   const crown = torn
-    ? `<path d="M32 28 Q56 16 80 28 L76 42 Q56 32 36 42Z"`
-      + ` fill="#fff3d6"/>`
-    : flatFlower(36, 22, 8, '#ff8fb3')
+    ? foeBandageCross()
+    : foeCrownLeaves()
+      + flatFlower(36, 22, 8, '#ff8fb3')
       + flatFlower(56, 14, 9, '#ffd166')
       + flatFlower(76, 22, 8, '#c39bff');
   return `<svg viewBox="0 0 112 104" role="img" aria-label="${foe.name}">`
-    + shadow + body + ears + head + foeFace(foe) + crown
+    + shadow + body + foeArms(foe) + ears + head
+    + foeCheekPatches(foe) + foeBelly()
+    + foeFace(foe) + crown
     + `</svg>`;
 }
 

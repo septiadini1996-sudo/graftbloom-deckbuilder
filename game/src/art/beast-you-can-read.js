@@ -32,6 +32,14 @@ import {
 import {
   beastHead, angryEye, muzzleAndNose, openJaw,
 } from './figure-depth-eight-stages.js';
+import {
+  bodyMarking, crownCheek, rootLeafCluster, legBand, tailBloom,
+  chestPatch, hipBloom,
+} from './big-flat-markings.js';
+import {
+  crownPortrait, bodyPortrait, rootPortrait, toolPortrait,
+  portraitFrame,
+} from './flat-part-portraits.js';
 
 export function beastSvg(crown, body, root, w = 430, h = 300) {
   // Assembled back to front, exactly as listed above. Every part
@@ -48,13 +56,21 @@ export function beastSvg(crown, body, root, w = 430, h = 300) {
     + hipMass(body)
     + shoulderMass(body)
     + mossPatches(body)
+    + bodyMarking(body)
+    + chestPatch(body)
+    + hipBloom(body)
     + bellyPatch()
+    + rootLeafCluster(root)
+    + tailBloom(root)
     + nearLeg(122, body)
     + nearLeg(272, body)
+    + legBand(122, body)
+    + legBand(272, body)
     + cheekRuff(crown)
     + `<g transform="translate(344 52)">${earShape(crown.ears, crown, false)}</g>`
     + `<g transform="translate(392 46) scale(.92)">${earShape(crown.ears, crown, true)}</g>`
     + beastHead(crown)
+    + crownCheek(crown)
     + angryEye()
     + muzzleAndNose()
     + openJaw()
@@ -66,53 +82,15 @@ export function beastSvg(crown, body, root, w = 430, h = 300) {
 
 export function partIcon(part, kind) {
   // Card icons follow the same rule at small size: one big flat
-  // shape per part, readable in a hand of six cards.
-  const c = part.color || '#5da653';
-  const light = part.light || '#a8dd8a';
-  const dark = part.dark || '#2e6b33';
-  if (kind === 'crown') {
-    // A head in profile: flat skull, ear, eye, muzzle, one fang.
-    return `<svg viewBox="0 0 90 70" aria-hidden="true">`
-      + `<path d="M24 30 L14 4 L38 18 L54 6 L62 24 L80 34 L72 58`
-      + ` L36 62 L18 50Z" fill="${c}"/>`
-      + `<circle cx="46" cy="34" r="6" fill="#ffb02e"/>`
-      + `<path d="M34 24 L56 32" stroke="#241722" stroke-width="5"`
-      + ` stroke-linecap="round"/>`
-      + `<path d="M56 42 L80 40 L84 52 L62 58 L52 50Z" fill="#f0e2c4"/>`
-      + `<path d="M60 54 L64 64 L70 54Z" fill="#fff8e8"/>`
-      + flatFlower(30, 16, 6, '#c22e4a')
-      + `</svg>`;
-  }
-  if (kind === 'body') {
-    // A body mass with thorns and belly, three flat shapes.
-    return `<svg viewBox="0 0 90 70" aria-hidden="true">`
-      + `<path d="M20 26 L14 6 L30 18 L40 4 L48 16 L60 4 L66 18`
-      + ` L80 12 L76 30 L84 44 L70 60 L34 62 L12 50Z" fill="${c}"/>`
-      + `<path d="M22 34 Q46 24 70 34 Q58 46 42 44 Q28 42 22 34Z"`
-      + ` fill="${light}"/>`
-      + `<path d="M26 52 Q46 60 66 52 Q60 62 44 62 Q32 60 26 52Z"`
-      + ` fill="#f0e2c4"/>`
-      + flatFlower(64, 24, 5, '#c22e4a')
-      + `</svg>`;
-  }
-  if (kind === 'root') {
-    // The vine curl, one thick stroke and one leaf.
-    return `<svg viewBox="0 0 90 70" aria-hidden="true">`
-      + `<path d="M18 60 C12 32 34 14 56 22 C76 29 78 52 60 57`
-      + ` C46 61 38 46 50 39" fill="none" stroke="${c}"`
-      + ` stroke-width="12" stroke-linecap="round"/>`
-      + bigLeaf(52, 16, 9, -24, light)
-      + flatFlower(68, 44, 6, '#ffd166')
-      + `</svg>`;
-  }
-  // Tool icon: garden shears, two flat blades and gold rings.
-  return `<svg viewBox="0 0 90 70" aria-hidden="true">`
-    + `<path d="M24 8 L64 50 L54 56 L20 20Z" fill="#d9e6ee"/>`
-    + `<path d="M66 8 L26 50 L36 56 L70 20Z" fill="#b9cdd9"/>`
-    + `<circle cx="45" cy="36" r="5" fill="#ffd166"/>`
-    + `<circle cx="20" cy="58" r="9" fill="none" stroke="#ffd166"`
-    + ` stroke-width="6"/>`
-    + `<circle cx="70" cy="58" r="9" fill="none" stroke="#ffd166"`
-    + ` stroke-width="6"/>`
-    + `</svg>`;
+  // portrait per part, readable in a hand of six cards.
+  const p = {
+    color: part.color || '#5da653',
+    light: part.light || '#a8dd8a',
+    dark: part.dark || '#2e6b33',
+    name: part.name || '',
+  };
+  if (kind === 'crown') return portraitFrame(crownPortrait(p));
+  if (kind === 'body') return portraitFrame(bodyPortrait(p));
+  if (kind === 'root') return portraitFrame(rootPortrait(p));
+  return portraitFrame(toolPortrait());
 }
