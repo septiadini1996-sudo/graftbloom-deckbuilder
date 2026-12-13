@@ -2,6 +2,7 @@
 // angular silhouettes, slanted brows, fangs and claw scars,
 // so no figure on the cover reads as a cute storybook cut-out.
 import { keeperPresence, foePresence } from './figure-eight-more-stages.js';
+import { keeperWeight, foeWeight } from './figure-weight-eight-stages.js';
 let figureCount = 0;
 function fid(tag) {
   figureCount += 1;
@@ -66,6 +67,7 @@ export function keeperSvg(w = 110, h = 170) {
   <ellipse cx="39" cy="60" rx="6" ry="4" fill="#ff9d8a" opacity=".6"/><ellipse cx="73" cy="60" rx="6" ry="4" fill="#ff9d8a" opacity=".6"/>
   <circle cx="33" cy="58" r="3.4" fill="#ffd166"/><circle cx="79" cy="58" r="3.4" fill="#ffd166"/>
   ${keeperPresence()}
+  ${keeperWeight()}
   </svg>`;
 }
 function foeEars(kind, foe) {
@@ -109,6 +111,7 @@ export function foeSvg(foe, torn = true) {
   <path d="M88 66 q12 4 14 16 l-16 4 q-2-10-6-16Z" fill="url(#${g}fur)"/>
   <path d="M12 82 l-4 8 M18 84 l-1 8 M100 82 l4 8 M94 84 l1 8" stroke="#fff1dc" stroke-width="3" stroke-linecap="round"/>
   ${foePresence(foe, torn)}
+  ${foeWeight(foe, torn)}
   </svg>`;
 }
 export function crownFlySvg(color) {
