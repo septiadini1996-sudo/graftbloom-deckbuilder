@@ -1,0 +1,25 @@
+/* Painterly figure finish: the redrawn beast, keeper and foes
+   carry their own gradients and fur strokes; this layer only
+   seats them in the scene light so they stop reading as stickers. */
+.beastwrap svg {
+  filter: saturate(1.08) contrast(1.03)
+    drop-shadow(0 10px 8px rgba(39, 75, 58, .28));
+}
+.keeper svg {
+  filter: saturate(1.06)
+    drop-shadow(0 6px 5px rgba(43, 29, 58, .32));
+}
+.foe svg {
+  filter: saturate(1.07) contrast(1.03)
+    drop-shadow(0 7px 5px rgba(39, 75, 58, .3));
+}
+.preview svg,
+.parader svg,
+.bosspanel svg {
+  filter: saturate(1.06)
+    drop-shadow(0 5px 4px rgba(43, 29, 58, .24));
+}
+.card svg,
+.partmini svg {
+  filter: saturate(1.1) contrast(1.04);
+}
